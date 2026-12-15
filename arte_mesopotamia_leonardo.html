@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storia dell'Arte 1ª Media — La Mesopotamia</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --surface-alt: #f8f1e7;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --primary: #b45309;
+      --primary-dark: #78350f;
+      --primary-soft: #fef3c7;
+      --lapis: #1d4ed8;
+      --lapis-soft: #dbeafe;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --crimson: #991b1b;
+      --crimson-soft: #fee2e2;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --border: #e2d5c3;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(120, 53, 15, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Verdana", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16.5px;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 5px solid #451a03;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.94;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* Navigazione */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.32rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #f59e0b;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Linea del tempo */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .time-card {
+      background: var(--surface-alt);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .time-card.bab { border-left-color: var(--lapis); background: #eff6ff; }
+    .time-card.ass { border-left-color: var(--crimson); background: #fef2f2; }
+    .time-card.per { border-left-color: var(--teal); background: #f0fdfa; }
+
+    .time-date {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    /* Griglia opere */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .art-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .art-box.lapis { background: #eff6ff; border-color: #93c5fd; }
+    .art-box.amber { background: #fffbeb; border-color: #fcd34d; }
+    .art-box.crimson { background: #fef2f2; border-color: #fca5a5; }
+    .art-box.teal { background: #f0fdfa; border-color: #5eead4; }
+
+    .art-head {
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .info-pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tech-box {
+      background: #ffffff;
+      border: 2px dashed #b45309;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    /* Scheda Operativa Interattiva (Sezione 3) */
+    .match-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.94rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .opt-btn:hover { background: #f1f5f9; }
+    .opt-btn.selected { outline: 3px solid var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .opt-btn.correct { background: var(--green-soft); border-color: #16a34a; color: var(--green); font-weight: 700; }
+    .opt-btn.wrong { background: var(--red-soft); border-color: #dc2626; color: var(--red); }
+
+    .fb {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .fb.ok { background: var(--green-soft); color: var(--green); }
+    .fb.err { background: var(--red-soft); color: var(--red); }
+
+    .action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-btn:hover { background: var(--primary-dark); }
+
+    .score-banner {
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Arte e Immagine • 1ª Media • Unità 2: Vicino Oriente</div>
+    <h1>La Mesopotamia: Popoli, Architettura e Scultura</h1>
+    <p>Guida di studio (pp. 53–57), confronto tra opere e materiali, laboratorio e verifica finale</p>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="nav-bar">
+    <button class="nav-btn active" onclick="showTab('contesto', this)">1. Popoli e Linea del Tempo</button>
+    <button class="nav-btn" onclick="showTab('opere', this)">2. I 4 Capolavori e le Tecniche</button>
+    <button class="nav-btn" onclick="showTab('allenamento', this)">3. Riconosci Opera e Dettagli</button>
+    <button class="nav-btn" onclick="showTab('verifica', this)">4. Verifica Finale (10 Quesiti)</button>
+  </nav>
+
+  <!-- ==================== 1. POPOLI E LINEA DEL TEMPO ==================== -->
+  <section id="tab-contesto">
+    <div class="card">
+      <h2 class="card-title">Perché le prime civiltà nascono in Mesopotamia? <span class="page-badge">Pag. 53</span></h2>
+      <p>
+        Attorno ai fiumi <strong>Tigri</strong> ed <strong>Eufrate</strong> (nell'attuale Iraq) c'è abbondanza di acqua per irrigare i campi e allevare gli animali. Qui nascono le <strong>prime grandi città</strong> (Susa, Ur, Lagash, Uruk) e viene inventata la <strong>scrittura</strong> (3500 a.C.), l'evento che segna la <strong>fine della Preistoria</strong> e l'inizio della Storia.
+      </p>
+
+      <div class="timeline-grid">
+        <div class="time-card">
+          <div class="time-date">4000 – 1700 a.C.</div>
+          <strong>I SUMERI</strong>
+          <p style="font-size: 0.92rem; margin-top: 4px;">Fondano le prime città, inventano il <strong>mattone in argilla</strong>, costruiscono le <em>ziqqurat</em> (funzione religiosa) e realizzano lo <em>Stendardo di Ur</em>.</p>
+        </div>
+
+        <div class="time-card bab">
+          <div class="time-date" style="color: #1d4ed8;">2000 – 539 a.C.</div>
+          <strong>I BABILONESI</strong>
+          <p style="font-size: 0.92rem; margin-top: 4px;">Con i re <strong>Hammurabi</strong> e <strong>Nabucodonosor II</strong> l'arte mostra la <strong>potenza del re</strong>: grandi palazzi, mura e porte rivestite in <strong>ceramica invetriata</strong> (Mesopotamia meridionale).</p>
+        </div>
+
+        <div class="time-card ass">
+          <div class="time-date" style="color: #991b1b;">1950 – 626 a.C.</div>
+          <strong>GLI ASSIRI</strong>
+          <p style="font-size: 0.92rem; margin-top: 4px;">Con i re <strong>Sargon II</strong> e <strong>Assurbanipal</strong> sorgono palazzi difesi dai <em>Lamassu</em> e decorati con raffinati <strong>bassorilievi</strong> di gesta eroiche e cacce al leone (Mesopotamia settentrionale).</p>
+        </div>
+
+        <div class="time-card per">
+          <div class="time-date" style="color: #0f766e;">539 – 331 a.C.</div>
+          <strong>I PERSIANI</strong>
+          <p style="font-size: 0.92rem; margin-top: 4px;">Costruiscono palazzi con bassorilievi in stile assiro-babilonese fino alla conquista di <strong>Alessandro Magno</strong> (331 a.C.), che fa entrare la regione nel mondo ellenistico.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">L'arte comune a tutti i popoli mesopotamici <span class="page-badge">Pag. 53</span></h2>
+      <div class="grid-2">
+        <div class="art-box amber">
+          <div class="art-head">A cosa serve l'arte?</div>
+          <p>• Presso i <strong>Sumeri</strong> ha una funzione soprattutto <strong>religiosa</strong> (avvicinare gli uomini agli dei).</p>
+          <p style="margin-top: 6px;">• Dai <strong>Babilonesi</strong> e dagli <strong>Assiri</strong> in poi diventa uno strumento per mostrare la <strong>potenza del re</strong> e celebrarne le vittorie.</p>
+        </div>
+
+        <div class="art-box">
+          <div class="art-head">Le statue di oranti (2900–2500 a.C.)</div>
+          <p>Sono piccole statue di <strong>uomini in preghiera</strong> realizzate in modo <strong>schematico</strong>, con le <strong>mani giunte al petto</strong>, occhi grandi e un forte senso di spiritualità.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. I 4 CAPOLAVORI E LE TECNICHE ==================== -->
+  <section id="tab-opere" class="hidden">
+    <!-- 1. ZIQQURAT DI UR -->
+    <div class="card">
+      <h2 class="card-title">1. La Ziqqurat di Ur (Architettura sumera) <span class="page-badge">Pag. 54</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Quando: XXII–XXI sec. a.C. (circa 2100 a.C.)</span>
+        <span class="info-pill">Dove: Ur (attuale Iraq)</span>
+        <span class="info-pill">Re: Ur-Nammu • Dio: Nanna (dio della Luna)</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box amber">
+          <div class="art-head">Com'è fatta? Una "montagna artificiale"</div>
+          <p>• Significa <strong>"essere elevato"</strong>: i Sumeri pensano che gli dei vivano sulle montagne, così costruiscono montagne artificiali in pianura.</p>
+          <p style="margin-top: 6px;">• È formata da <strong>piattaforme quadrangolari</strong> sovrapposte e decrescenti (in origine <strong>4 livelli</strong>, oggi resta solo la prima piattaforma con le <strong>3 lunghe rampe di scale</strong>).</p>
+          <p style="margin-top: 6px;">• Ha <strong>muri a scarpa</strong> (inclinati verso l'interno) per dare maggiore stabilità all'edificio.</p>
+        </div>
+
+        <div class="art-box">
+          <div class="art-head">Le sue funzioni e l'invenzione del mattone</div>
+          <p>• <strong>Multifunzionale:</strong> tempio sacro, <strong>magazzini cittadini</strong> per il grano, <strong>appartamenti reali</strong> e, in cima, un <strong>santuario</strong> usato anche come <strong>osservatorio astronomico</strong>.</p>
+          <div class="tech-box">
+            <strong>Tecnica — L'invenzione del mattone:</strong> mancando la pietra, i Sumeri impastano <strong>argilla e paglia</strong>, la compattano in piccoli blocchi piatti e li essiccano al sole (<em>mattoni crudi</em>) o li cuociono nei forni a legna (<em>mattoni cotti</em>, più resistenti).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. STENDARDO DI UR -->
+    <div class="card">
+      <h2 class="card-title">2. Lo Stendardo di Ur (Scultura / intarsio sumero) <span class="page-badge">Pag. 55</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Quando: 2500 a.C.</span>
+        <span class="info-pill">Dove oggi: British Museum, Londra</span>
+        <span class="info-pill">Dimensioni: 21,7 × 50,4 × 11,6 cm</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box lapis">
+          <div class="art-head">Materiali e stile (Analisi in 3 passi)</div>
+          <p>• <strong>Che cos'è:</strong> una scatola di legno larga e bassa portata su un'asta verticale durante le processioni.</p>
+          <p style="margin-top: 6px;">• <strong>Materiali preziosi (non è dipinto!):</strong> legno ricoperto da un <strong>intarsio</strong> di <strong>calcare rosso</strong>, <strong>madreperla/conchiglie</strong> su sfondo blu in <strong>lapislazzuli</strong>.</p>
+          <p style="margin-top: 6px;">• <strong>Stile:</strong> figure <strong>schematiche e bidimensionali</strong>, in pose rigide, gambe e piedi <strong>di profilo</strong>; il <strong>re</strong> si riconosce perché è la <strong>figura più grande</strong>.</p>
+        </div>
+
+        <div class="art-box amber">
+          <div class="art-head">Le due facce divise in 3 fasce sovrapposte</div>
+          <p>• <strong>Lato della guerra:</strong><br>
+          – <em>Fascia bassa:</em> carri sumeri che travolgono i nemici con effetto movimento "come nei fumetti" (dal passo al galoppo).<br>
+          – <em>Fascia centrale:</em> soldati con lance contro i nemici.<br>
+          – <em>Fascia alta:</em> prigionieri trascinati davanti al re al centro.</p>
+          <p style="margin-top: 6px;">• <strong>Lato della pace:</strong><br>
+          – <em>Basso:</em> servi con il bottino | <em>Centro:</em> animali per i sacrifici | <em>Alto:</em> il re festeggia in un <strong>banchetto</strong> con la corte.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. PORTA DI ISHTAR -->
+    <div class="card">
+      <h2 class="card-title">3. La Porta di Ishtar (Architettura babilonese) <span class="page-badge">Pag. 56</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Quando: inizio VI secolo a.C.</span>
+        <span class="info-pill">Re: Nabucodonosor II</span>
+        <span class="info-pill">Dove oggi: Pergamonmuseum, Berlino</span>
+        <span class="info-pill">Misure: alta 14,75 m (quasi 5 piani) × larga 15,70 m</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box lapis">
+          <div class="art-head">Un ingresso monumentale dedicato a Ishtar</div>
+          <p>• Grande porta di accesso alla città di <strong>Babilonia</strong> dedicata a <strong>Ishtar</strong>, dea della fertilità e dell'amore.</p>
+          <p style="margin-top: 6px;">• Decorata con <strong>bassorilievi</strong> di <strong>leoni</strong>, <strong>tori</strong> e <strong>draghi</strong> (animale mitologico con testa e coda di serpente, zampe posteriori da uccello e corna sulla testa).</p>
+        </div>
+
+        <div class="art-box">
+          <div class="art-head">Tecnica — La ceramica invetriata</div>
+          <p>Per rendere <strong>impermeabili</strong> i mattoni cotti, i Babilonesi applicano una vernice a base di <strong>silice, piombo e sostanze coloranti</strong>.</p>
+          <p style="margin-top: 6px;">Dopo la cottura, i mattoni risultano ricoperti da uno <strong>strato vetroso e lucido di colore blu</strong> intenso, mentre gli animali in bassorilievo assumono una tonalità <strong>bianca/dorata</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. LAMASSU E BASSORILIEVI ASSIRI -->
+    <div class="card">
+      <h2 class="card-title">4. I Lamassu e i Bassorilievi Assiri (Scultura assira) <span class="page-badge">Pag. 57</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Lamassu: 721–705 a.C. • Palazzo di Sargon II (Dur-Sharrukin)</span>
+        <span class="info-pill">Dove oggi: Museo del Louvre, Parigi (428 × 421 cm)</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box crimson">
+          <div class="art-head">I Lamassu: guardiani con 5 zampe!</div>
+          <p>• Collocati a coppie nei sette ingressi del palazzo reale per <strong>allontanare gli spiriti maligni</strong>.</p>
+          <p style="margin-top: 6px;">• Creature composite: <strong>corpo di toro</strong>, <strong>ali di uccello</strong> e <strong>testa umana</strong> (forse il volto del re).</p>
+          <p style="margin-top: 6px;">• <strong>Il trucco delle 5 zampe:</strong> scolpiti in un unico blocco alto circa 4 metri, hanno <strong>cinque zampe</strong> così da offrire due viste diverse: chi entra li vede fermi e minacciosi (2 zampe anteriori unite), chi esce li vede marciare sulle quattro zampe!</p>
+        </div>
+
+        <div class="art-box">
+          <div class="art-head">La caccia ai leoni (Palazzo di Assurbanipal, Ninive)</div>
+          <p>• Bassorilievi in alabastro calcareo (<strong>645–635 a.C.</strong>, oggi al <strong>British Museum</strong> di Londra).</p>
+          <p style="margin-top: 6px;">• Raffigurano la caccia al leone, sport reale degli Assiri: <strong>Assurbanipal</strong> sul carro tende l'arco con accanto l'auriga e due soldati con le lance dietro di lui.</p>
+          <p style="margin-top: 6px;">• Stile ricchissimo di dettagli e molto <strong>realistico</strong> nelle pose e nella muscolatura dei <strong>leoni morenti</strong> trafitti dalle frecce.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. RICONOSCI OPERA E DETTAGLI ==================== -->
+  <section id="tab-allenamento" class="hidden">
+    <div class="card">
+      <h2 class="card-title">Laboratorio: Identifica l'Opera e il Popolo</h2>
+      <p style="margin-bottom: 16px;">Leggi ogni indizio tratto dalle pagine del libro e scegli la risposta corretta per verificare subito se ricordi nomi, materiali e funzioni!</p>
+      <div id="training-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. VERIFICA FINALE ==================== -->
+  <section id="tab-verifica" class="hidden">
+    <div class="card" style="background: #fffbeb; border-color: #f59e0b;">
+      <h2 class="card-title">Verifica Finale su tutta l'Unità (10 Quesiti)</h2>
+      <p>Scegli la risposta giusta per tutte e 10 le domande, poi premi <strong>Correggi la Verifica</strong> per vedere il punteggio e la spiegazione di ogni risposta.</p>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="action-btn" onclick="gradeQuiz()">Correggi la Verifica</button>
+      <button class="nav-btn" onclick="renderQuiz()">Ricomincia da capo</button>
+    </div>
+
+    <div id="quiz-result" class="score-banner hidden"></div>
+  </section>
+</div>
+
+<script>
+  // Cambio scheda
+  function showTab(tabId, btn) {
+    ['contesto', 'opere', 'allenamento', 'verifica'].forEach(id => {
+      document.getElementById('tab-' + id).classList.add('hidden');
+    });
+    document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  // Sezione 3: Allenamento interattivo (6 schede)
+  const trainingItems = [
+    {
+      clue: "Indizio 1: È una scatola di legno del 2500 a.C. non dipinta, ma decorata con un intarsio di calcare rosso, madreperla e lapislazzuli blu su tre fasce sovrapposte.",
+      opts: ["La Porta di Ishtar", "Lo Stendardo di Ur", "Il Lamassu di Dur-Sharrukin"],
+      correct: 1,
+      exp: "È lo Stendardo di Ur (arte sumera), conservato al British Museum di Londra."
+    },
+    {
+      clue: "Indizio 2: Scultura assira alta circa 4 metri con corpo di toro, ali di uccello, testa umana e cinque zampe per sembrare ferma di fronte e in marcia di lato.",
+      opts: ["Statua di orante", "Lamassu", "Ziqqurat di Ur"],
+      correct: 1,
+      exp: "È il Lamassu, posto a guardia degli ingressi del palazzo del re assiro Sargon II."
+    },
+    {
+      clue: "Indizio 3: Grande porta babilonese alta quasi 15 metri rivestita di piastrelle in ceramica invetriata blu con bassorilievi di leoni, tori e draghi.",
+      opts: ["Porta di Ishtar", "Stendardo di Ur", "Palazzo di Assurbanipal"],
+      correct: 0,
+      exp: "È la Porta di Ishtar fatta costruire da Nabucodonosor II a Babilonia (VI sec. a.C.)."
+    },
+    {
+      clue: "Indizio 4: Significa 'essere elevato': è una montagna artificiale a piattaforme quadrangolari decrescenti con muri a scarpa e tre lunghe scale.",
+      opts: ["La Ziqqurat", "Il Bassorilievo di Ninive", "Il Tempio di Susa"],
+      correct: 0,
+      exp: "È la Ziqqurat sumera, che univa funzioni religiose, magazzini, appartamenti reali e osservatorio astronomico."
+    },
+    {
+      clue: "Indizio 5: Raffigurano il re Assurbanipal sul carro mentre tende l'arco contro i leoni, con grande realismo nella muscolatura degli animali morenti.",
+      opts: ["Bassorilievi del Palazzo Nord di Ninive", "Intarsi dello Stendardo di Ur", "Mattoni crudi di Ur-Nammu"],
+      correct: 0,
+      exp: "Sono i bassorilievi assiri della caccia ai leoni (645–635 a.C.), oggi al British Museum."
+    },
+    {
+      clue: "Indizio 6: Piccole statue mesopotamiche (2900–2500 a.C.) che rappresentano uomini in preghiera in modo schematico con le mani giunte al petto.",
+      opts: ["Statue di oranti", "Lamassu", "Guardiani di Babilonia"],
+      correct: 0,
+      exp: "Sono le statue di oranti, espressione del forte senso di spiritualità dei popoli mesopotamici."
+    }
+  ];
+
+  function renderTraining() {
+    const box = document.getElementById('training-list');
+    box.innerHTML = trainingItems.map((item, idx) => `
+      <div class="match-card">
+        <div style="font-weight: 700;">${item.clue}</div>
+        <div class="opt-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt-btn" id="tr-btn-${idx}-${oIdx}" onclick="checkTrain(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="fb hidden" id="tr-fb-${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function checkTrain(idx, chosen) {
+    const item = trainingItems[idx];
+    const fb = document.getElementById(`tr-fb-${idx}`);
+    item.opts.forEach((_, i) => {
+      document.getElementById(`tr-btn-${idx}-${i}`).classList.remove('correct', 'wrong');
+    });
+    const clicked = document.getElementById(`tr-btn-${idx}-${chosen}`);
+    fb.classList.remove('hidden', 'ok', 'err');
+
+    if (chosen === item.correct) {
+      clicked.classList.add('correct');
+      fb.classList.add('ok');
+      fb.textContent = "Esatto! " + item.exp;
+    } else {
+      clicked.classList.add('wrong');
+      fb.classList.add('err');
+      fb.textContent = "Non è questa: rileggi gli indizi su materiali, epoca o forma e riprova!";
+    }
+  }
+
+  // Sezione 4: Verifica finale (10 quesiti)
+  const quizQuestions = [
+    {
+      q: "1. Quale invenzione, avvenuta in Mesopotamia intorno al 3500 a.C., segna la fine della Preistoria?",
+      opts: ["La ruota", "La scrittura", "La ceramica invetriata"],
+      correct: 1,
+      exp: "L'invenzione della scrittura (3500 a.C.) segna il passaggio dalla Preistoria alla Storia."
+    },
+    {
+      q: "2. Qual è l'ordine cronologico corretto dei popoli che si succedettero in Mesopotamia?",
+      opts: ["Sumeri → Babilonesi → Assiri → Persiani", "Babilonesi → Sumeri → Persiani → Assiri", "Assiri → Sumeri → Babilonesi → Persiani"],
+      correct: 0,
+      exp: "Sumeri (4000–1700 a.C.), Babilonesi (2000–539 a.C.), Assiri (1950–626 a.C.) e Persiani (539–331 a.C.)."
+    },
+    {
+      q: "3. Con quale materiale e tecnica i Sumeri costruiscono le ziqqurat?",
+      opts: ["Blocchi di marmo scolpito", "Mattoni fatti di argilla e paglia, prima essiccati al sole e poi cotti nei forni", "Pietra vulcanica e legno di cedro"],
+      correct: 1,
+      exp: "Non essendoci pietre lungo i fiumi, i Sumeri inventano il mattone impastando argilla e paglia."
+    },
+    {
+      q: "4. Cosa sono i 'muri a scarpa' della Ziqqurat di Ur?",
+      opts: ["Muri dipinti con scene di caccia", "Muri inclinati verso l'interno per migliorare la stabilità dell'edificio", "Muri rivestiti di lapislazzuli"],
+      correct: 1,
+      exp: "I muri a scarpa sono inclinati verso l'interno proprio per rendere più stabile l'immensa costruzione a gradoni."
+    },
+    {
+      q: "5. Nello Stendardo di Ur, come si riconosce la figura del re rispetto agli altri personaggi?",
+      opts: ["È l'unico dipinto d'oro", "È raffigurato di fronte mentre gli altri sono di profilo", "È la figura più grande di tutte"],
+      correct: 2,
+      exp: "Secondo la gerarchia dimensionale dell'arte antica, il re è sempre la figura più grande."
+    },
+    {
+      q: "6. Perché i colori dello Stendardo di Ur si sono conservati così brillanti fino a oggi?",
+      opts: ["Perché la scatola non è dipinta, ma ricoperta da un intarsio di calcare rosso, madreperla e lapislazzuli", "Perché era protetto sotto una cupola di vetro", "Perché fu verniciato con piombo e silice"],
+      correct: 0,
+      exp: "Essendo un intarsio di pietre e conchiglie (calcare rosso, madreperla, lapislazzuli), i colori non sono sbiaditi."
+    },
+    {
+      q: "7. Quale tecnica rende impermeabili e lucidi i mattoni blu della Porta di Ishtar a Babilonia?",
+      opts: ["L'intarsio in madreperla", "La ceramica invetriata (vernice con silice, piombo e coloranti poi cotta)", "L'essiccazione al sole"],
+      correct: 1,
+      exp: "I Babilonesi rivestivano i mattoni cotti con una vernice vetrosa blu detta ceramica invetriata."
+    },
+    {
+      q: "8. Quale funzione avevano i Lamassu collocati agli ingressi del palazzo di Sargon II?",
+      opts: ["Servivano come osservatorio astronomico", "Proteggevano il palazzo allontanando gli spiriti maligni", "Contenevano i magazzini del grano"],
+      correct: 1,
+      exp: "I Lamassu erano creature fantastiche (toro, ali d'uccello, testa umana) poste a guardia del palazzo contro gli spiriti maligni."
+    },
+    {
+      q: "9. Perché i Lamassu assiri sono scolpiti con cinque zampe?",
+      opts: ["Per errore dello scultore", "Per offrire due punti di vista: fermi se visti di fronte, in marcia se visti di lato", "Perché ogni zampa rappresentava un re diverso"],
+      correct: 1,
+      exp: "Le 5 zampe creano una doppia visione: chi entra vede 2 zampe anteriori unite (posa immobile), chi esce vede 4 zampe in marcia."
+    },
+    {
+      q: "10. Quale sovrano macedone conquistò l'impero persiano nel 331 a.C., mettendo fine alle civiltà mesopotamiche autonome?",
+      opts: ["Hammurabi", "Alessandro Magno", "Assurbanipal"],
+      correct: 1,
+      exp: "La conquista di Alessandro Magno nel 331 a.C. fa entrare la Mesopotamia nel mondo ellenistico."
+    }
+  ];
+
+  let quizAnswers = {};
+
+  function renderQuiz() {
+    quizAnswers = {};
+    const box = document.getElementById('quiz-list');
+    box.innerHTML = quizQuestions.map((item, idx) => `
+      <div class="card" style="padding: 20px;">
+        <div style="font-weight: 700; margin-bottom: 10px;">${item.q}</div>
+        <div class="opt-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt-btn" id="q-btn-${idx}-${oIdx}" onclick="pickQuiz(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="fb hidden" id="q-fb-${idx}"></div>
+      </div>
+    `).join('');
+    document.getElementById('quiz-result').classList.add('hidden');
+  }
+
+  function pickQuiz(idx, oIdx) {
+    quizAnswers[idx] = oIdx;
+    quizQuestions[idx].opts.forEach((_, i) => {
+      document.getElementById(`q-btn-${idx}-${i}`).classList.remove('selected');
+    });
+    document.getElementById(`q-btn-${idx}-${oIdx}`).classList.add('selected');
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    quizQuestions.forEach((item, idx) => {
+      const chosen = quizAnswers[idx];
+      const fb = document.getElementById(`q-fb-${idx}`);
+      fb.classList.remove('hidden', 'ok', 'err');
+
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById(`q-btn-${idx}-${i}`);
+        btn.classList.remove('selected', 'correct', 'wrong');
+        if (i === item.correct) btn.classList.add('correct');
+      });
+
+      if (chosen === item.correct) {
+        score++;
+        fb.classList.add('ok');
+        fb.textContent = "Esatto! " + item.exp;
+      } else {
+        if (chosen !== undefined) {
+          document.getElementById(`q-btn-${idx}-${chosen}`).classList.add('wrong');
+        }
+        fb.classList.add('err');
+        fb.textContent = "Attenzione: " + item.exp;
+      }
+    });
+
+    const banner = document.getElementById('quiz-result');
+    banner.classList.remove('hidden');
+    banner.innerHTML = `Risultato Verifica: ${score} su ${quizQuestions.length} (Voto: ${score}/10)`;
+  }
+
+  // Avvio
+  renderTraining();
+  renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storia dell'Arte 1ª Media — L'Antico Egitto</title>
+  <style>
+    :root {
+      --bg: #fdf8ee;
+      --surface: #ffffff;
+      --surface-alt: #f9f1df;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --primary: #b45309;
+      --primary-dark: #78350f;
+      --primary-soft: #fef3c7;
+      --lapis: #1e3a8a;
+      --lapis-mid: #1d4ed8;
+      --lapis-soft: #dbeafe;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --crimson: #991b1b;
+      --crimson-soft: #fee2e2;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --border: #e2d2b5;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(120, 53, 15, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Verdana", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16.5px;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #92400e 55%, #d97706 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      border-bottom: 5px solid #451a03;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.98rem;
+      opacity: 0.94;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    /* Navigazione */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.32rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1.5px solid #f59e0b;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Linea del tempo e griglie */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .time-card {
+      background: var(--surface-alt);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .time-card.med { border-left-color: var(--teal); background: #f0fdfa; }
+    .time-card.new { border-left-color: var(--lapis-mid); background: #eff6ff; }
+    .time-card.dec { border-left-color: var(--crimson); background: #fef2f2; }
+
+    .time-date {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .grid-gloss {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .art-box {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .art-box.lapis { background: #eff6ff; border-color: #93c5fd; }
+    .art-box.amber { background: #fffbeb; border-color: #fcd34d; }
+    .art-box.crimson { background: #fef2f2; border-color: #fca5a5; }
+    .art-box.teal { background: #f0fdfa; border-color: #5eead4; }
+
+    .art-head {
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .info-pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .tech-box {
+      background: #ffffff;
+      border: 2px dashed #b45309;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .gods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .god-chip {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    /* Scheda Operativa Interattiva (Sezione 3) */
+    .match-card {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .opt-btn {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.94rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.12s;
+    }
+
+    .opt-btn:hover { background: #f1f5f9; }
+    .opt-btn.selected { outline: 3px solid var(--primary); background: var(--primary-soft); font-weight: 700; }
+    .opt-btn.correct { background: var(--green-soft); border-color: #16a34a; color: var(--green); font-weight: 700; }
+    .opt-btn.wrong { background: var(--red-soft); border-color: #dc2626; color: var(--red); }
+
+    .fb {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .fb.ok { background: var(--green-soft); color: var(--green); }
+    .fb.err { background: var(--red-soft); color: var(--red); }
+
+    .action-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .action-btn:hover { background: var(--primary-dark); }
+
+    .score-banner {
+      background: #ffffff;
+      border: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">Arte e Immagine • 1ª Media • Unità 2: Vicino Oriente</div>
+    <h1>L'Antico Egitto: Storia, Glossario, Architettura, Scultura e Pittura</h1>
+    <p>Guida completa di studio (pp. 60–67), parole chiave, capolavori, laboratorio e verifica finale</p>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="nav-bar">
+    <button class="nav-btn active" onclick="showTab('storia', this)">1. Storia, Oltretomba e Glossario</button>
+    <button class="nav-btn" onclick="showTab('architettura', this)">2. Architettura: Piramidi e Templi</button>
+    <button class="nav-btn" onclick="showTab('scultura', this)">3. Scultura e Pittura</button>
+    <button class="nav-btn" onclick="showTab('allenamento', this)">4. Laboratorio: Parole e Opere</button>
+    <button class="nav-btn" onclick="showTab('verifica', this)">5. Verifica Finale (10 Quesiti)</button>
+  </nav>
+
+  <!-- ==================== 1. STORIA, OLTRETOMBA E GLOSSARIO ==================== -->
+  <section id="tab-storia">
+    <div class="card">
+      <h2 class="card-title">L'Egitto e i suoi regni (31 dinastie) <span class="page-badge">Pag. 60</span></h2>
+      <p>
+        La civiltà egizia nasce lungo il fiume <strong>Nilo</strong> intorno al 3500 a.C., ma la sua storia inizia nel <strong>3000 a.C.</strong> con l'unificazione dell'<strong>Alto Egitto</strong> (a sud) e del <strong>Basso Egitto</strong> (a nord) in un unico regno.
+      </p>
+
+      <div class="timeline-grid">
+        <div class="time-card">
+          <div class="time-date">2682 – 2191 a.C.</div>
+          <strong>ANTICO REGNO</strong>
+          <p style="font-size: 0.9rem; margin-top: 4px;">Epoca delle grandi piramidi di Giza (Cheope, Chefren, Micerino) e della Sfinge.</p>
+        </div>
+
+        <div class="time-card med">
+          <div class="time-date" style="color: #0f766e;">2060 – 1785 a.C.</div>
+          <strong>MEDIO REGNO</strong>
+          <p style="font-size: 0.9rem; margin-top: 4px;">Periodo di consolidamento, espansione e fioritura artistica e letteraria.</p>
+        </div>
+
+        <div class="time-card new">
+          <div class="time-date" style="color: #1d4ed8;">1552 – 1070 a.C.</div>
+          <strong>NUOVO REGNO</strong>
+          <p style="font-size: 0.9rem; margin-top: 4px;">Grandi templi (Karnak), busto di Nefertiti, maschera di Tutankhamon e Tomba di Nefertari.</p>
+        </div>
+
+        <div class="time-card dec">
+          <div class="time-date" style="color: #991b1b;">Dal 1070 al 30 a.C.</div>
+          <strong>DECADENZA E CONQUISTE</strong>
+          <p style="font-size: 0.9rem; margin-top: 4px;">Invasori assiri; nel <strong>332 a.C.</strong> conquista di <strong>Alessandro Magno</strong> e dinastia dei Tolomei; nel <strong>30 a.C.</strong> (sconfitta di <strong>Cleopatra</strong> da Ottaviano) conquista romana.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="art-box amber">
+          <div class="art-head">Il Nilo e la fede nell'Aldilà</div>
+          <p>Ogni anno il Nilo straripa e lascia sul terreno il <strong>limo</strong>, un fango fertile che fa rifiorire la vita in mezzo al deserto. Questo ciclo naturale porta gli Egizi a credere nella <strong>rinascita dell'anima dopo la morte</strong>: per questo costruiscono grandi <strong>piramidi</strong>, <strong>tombe sotterranee</strong> e <strong>templi</strong>.</p>
+        </div>
+
+        <div class="art-box lapis">
+          <div class="art-head">Perché lo stile egizio resta uguale per 3000 anni?</div>
+          <p>L'arte egizia mantiene quasi le stesse regole per tre millenni perché l'Egitto vive in una condizione di <strong>isolamento geografico</strong> (circondato dai deserti) e subisce pochissimo l'influenza delle altre civiltà.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- GLOSSARIO PAG. 61 -->
+    <div class="card">
+      <h2 class="card-title">Glossario: Le 10 parole chiave dell'arte egizia <span class="page-badge">Pag. 61</span></h2>
+      <div class="grid-gloss">
+        <div class="art-box">
+          <div class="art-head">1. Piramide</div>
+          <p style="font-size: 0.92rem;">Tomba monumentale con camera funeraria sotterranea usata come sepoltura per i faraoni egizi.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">2. Camera funeraria</div>
+          <p style="font-size: 0.92rem;">Piccola stanza, all'interno di una tomba monumentale, in cui è contenuto il sarcofago (di solito sottoterra).</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">3. Tempio egizio</div>
+          <p style="font-size: 0.92rem;">Struttura costituita da una sequenza di cortili e sale colonnate (dette <strong>ipòstile</strong>) usate per venerare le divinità.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">4. Capitello papiriforme</div>
+          <p style="font-size: 0.92rem;">Elemento di collegamento tra il fusto cilindrico della colonna e il soffitto, a forma di <strong>pianta di papiro</strong>.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">5. Bassorilievo</div>
+          <p style="font-size: 0.92rem;">Scultura realizzata su una lastra con le figure che sporgono <strong>solo di poco</strong> dalla superficie.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">6. Altorilievo</div>
+          <p style="font-size: 0.92rem;">Scultura realizzata su una lastra con le figure che sporgono <strong>quasi del tutto</strong> dalla superficie.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">7. Maschera funeraria</div>
+          <p style="font-size: 0.92rem;">Scultura con la forma di un volto umano posata sul viso del defunto, all'interno del sarcofago.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">8. Idealizzazione</div>
+          <p style="font-size: 0.92rem;">Rappresentazione della figura umana non somigliante alla realtà, ma con <strong>forme perfette</strong>, senza segni dell'età, difetti o espressione.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">9. Tinta piatta</div>
+          <p style="font-size: 0.92rem;">Distribuzione del colore <strong>uniforme</strong>, senza variazioni di tono: effetto molto <strong>bidimensionale</strong>, privo di volume.</p>
+        </div>
+        <div class="art-box">
+          <div class="art-head">10. Linea di contorno</div>
+          <p style="font-size: 0.92rem;">Linea scura che circonda la figura separandola nettamente dallo sfondo; all'interno viene steso il colore.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ARCHITETTURA: PIRAMIDI E TEMPLI ==================== -->
+  <section id="tab-architettura" class="hidden">
+    <!-- PIRAMIDI DI GIZA -->
+    <div class="card">
+      <h2 class="card-title">1. Le Piramidi di Giza e la Sfinge <span class="page-badge">Pag. 62</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Epoca: Antico Regno (Cheope ca. 2585 a.C.)</span>
+        <span class="info-pill">Dove: Piana di Giza (vicino al Cairo), riva ovest del Nilo</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box amber">
+          <div class="art-head">Perché a Ovest e perché a forma di piramide?</div>
+          <p>• Si trovano sulla <strong>riva occidentale del Nilo</strong> perché l'ovest, dove tramonta il Sole, simboleggiava la morte e l'Aldilà.</p>
+          <p style="margin-top: 6px;">• La sagoma appuntita crea un <strong>collegamento ideale tra la terra e il cielo</strong> e rappresenta la forma dei <strong>raggi del Sole</strong> che scendono sul mondo.</p>
+        </div>
+
+        <div class="art-box">
+          <div class="art-head">Le tre piramidi e la Sfinge</div>
+          <p>• <strong>Cheope (147 m):</strong> la più grande, unica delle Sette Meraviglie del mondo antico arrivata fino a noi; è l'<strong>unica</strong> ad avere la <strong>camera funeraria al centro della struttura</strong> (con lastre monolitiche di copertura) anziché sottoterra.</p>
+          <p style="margin-top: 6px;">• <strong>Chefren</strong> (poco più bassa) e <strong>Micerino</strong> (la più piccola, <strong>70 m</strong>).</p>
+          <p style="margin-top: 6px;">• <strong>La Sfinge (2550–2500 a.C.):</strong> scolpita su un blocco di roccia affiorante con <strong>testa umana e corpo di leone</strong> per vigilare sul sonno dei faraoni.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPIO DI AMON A KARNAK -->
+    <div class="card">
+      <h2 class="card-title">2. Il Tempio di Amon a Karnak (La dimora degli dei) <span class="page-badge">Pag. 63</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Epoca: XVI – XI secolo a.C. (Nuovo Regno)</span>
+        <span class="info-pill">Divinità: Amon, dio del Sole</span>
+        <span class="info-pill">Accesso: Riservato SOLO ai sommi sacerdoti</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box lapis">
+          <div class="art-head">Il percorso dall'esterno verso il luogo più sacro</div>
+          <p>1. <strong>Via degli Dei (Viale delle Sfingi):</strong> ingresso affiancato da <strong>40 criosfingi</strong> (corpo di leone e testa di ariete).</p>
+          <p style="margin-top: 4px;">2. <strong>Primo pilone:</strong> possente ingresso formato da due pareti affiancate.</p>
+          <p style="margin-top: 4px;">3. <strong>Cortile maggiore:</strong> attraversato da colonne e circondato da enormi statue di faraoni.</p>
+          <p style="margin-top: 4px;">4. <strong>Secondo pilone → Sala ipòstila:</strong> immensa sala piena di colonne (<strong>134 colonne</strong> alte fino a 23 metri con <strong>capitelli papiriformi</strong>).</p>
+          <p style="margin-top: 4px;">5. <strong>Santuario:</strong> il luogo più sacro con la statua del dio Amon (il tempio non era un luogo di preghiera per il popolo, ma la <em>casa inviolabile degli dei sulla Terra</em>).</p>
+        </div>
+
+        <div class="art-box">
+          <div class="art-head">Gli elementi fondamentali del tempio egizio</div>
+          <p>• Man mano che si avanza verso il santuario, gli ambienti diventano <strong>sempre più piccoli, bui e bassi</strong>.</p>
+          <p style="margin-top: 6px;">• Oltre agli ambienti principali, il complesso comprendeva un <strong>lago sacro</strong> e un ingresso laterale.</p>
+          <p style="margin-top: 6px;">• Le colonne sono realizzate in <strong>pietra arenaria</strong> e sostengono un soffitto fatto di pesanti lastre di pietra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SCULTURA E PITTURA ==================== -->
+  <section id="tab-scultura" class="hidden">
+    <!-- SCULTURA EGIZIA -->
+    <div class="card">
+      <h2 class="card-title">Scultura Egizia: Micerino, Nefertiti e Tutankhamon <span class="page-badge">Pagg. 64–65</span></h2>
+      <div class="grid-2">
+        <div class="art-box">
+          <div class="art-head">1. La statua di Micerino tra due dee (2500–2482 a.C.)</div>
+          <p><em>Scisto, h 95 cm • Museo Nazionale Egizio, Il Cairo</em></p>
+          <p style="margin-top: 6px;">• È un <strong>altorilievo</strong> che segue tutte le regole delle figure <em>stanti</em> (in piedi): <strong>posa rigida, volto inespressivo, braccia aderenti al corpo, pugni chiusi e gamba sinistra portata in avanti</strong>.</p>
+          <p style="margin-top: 6px;">• Il faraone porta la <strong>corona dell'Alto Egitto</strong>, la <strong>barbetta finta</strong> e lo <strong>shendyt</strong> (gonna corta). Alla sua destra c'è la dea <strong>Hathor</strong> (disco solare tra le corna di vacca). Domina l'<strong>idealizzazione</strong>.</p>
+        </div>
+
+        <div class="art-box lapis">
+          <div class="art-head">2. Il Busto di Nefertiti (ca. 1351–1334 a.C.)</div>
+          <p><em>Pietra calcarea dipinta, h 49 cm • Neues Museum, Berlino</em></p>
+          <p style="margin-top: 6px;">• Moglie del faraone <strong>Akhenaton</strong> (che introdusse il culto esclusivo del dio Sole <em>Aton</em> e un maggiore realismo nell'arte). Il suo nome significa <strong>"la bella è arrivata"</strong>.</p>
+          <p style="margin-top: 6px;">• Ritratto <strong>realistico, elegante e vitale</strong>: alto copricapo cilindrico, collare <em>usekh</em>. Un occhio è privo dell'inserto in vetro perché era un <strong>modello</strong> usato dallo scultore come riferimento.</p>
+        </div>
+
+        <div class="art-box amber" style="grid-column: 1 / -1;">
+          <div class="art-head">3. La Maschera funeraria di Tutankhamon (ca. 1325 a.C.)</div>
+          <p><em>Oro, lapislazzuli, smalti e pietre dure, h 62,68 cm • Museo Nazionale Egizio, Il Cairo</em></p>
+          <p style="margin-top: 6px;">• Salito al trono bambino e morto a soli <strong>18 anni</strong>, Tutankhamon ripristinò la religione tradizionale e l'<strong>idealizzazione</strong> artistica. La sua tomba fu ritrovata intatta nel <strong>1922</strong> da <strong>Howard Carter</strong> nella Valle dei Re.</p>
+          <p style="margin-top: 6px;">• La maschera (posata sul volto della mummia dentro quattro sarcofagi) mostra il <strong>nemes</strong> (copricapo a strisce dei faraoni) e la <strong>barba cilindrica</strong>.</p>
+        </div>
+      </div>
+
+      <div class="tech-box">
+        <strong>Una moltitudine di dei (oltre 2000 divinità):</strong>
+        <div class="gods-grid">
+          <div class="god-chip"><strong>Ra:</strong> dio del Sole (testa di falco e disco solare)</div>
+          <div class="god-chip"><strong>Osiride:</strong> dio della morte e dell'Oltretomba</div>
+          <div class="god-chip"><strong>Iside:</strong> dea della Luna, maternità e fertilità</div>
+          <div class="god-chip"><strong>Amon:</strong> dio del Sole (a Tebe)</div>
+          <div class="god-chip"><strong>Anubi:</strong> dio dell'Oltretomba (testa di sciacallo)</div>
+          <div class="god-chip"><strong>Horus:</strong> dio del cielo (testa di falco)</div>
+          <div class="god-chip"><strong>Set:</strong> dio del male</div>
+          <div class="god-chip"><strong>Thot:</strong> dio della sapienza (testa di ibis)</div>
+          <div class="god-chip"><strong>Bastet:</strong> dea-gatta solare</div>
+          <div class="god-chip"><strong>Hathor:</strong> dea dell'amore (corna e disco solare)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PITTURA EGIZIA: TOMBA DI NEFERTARI -->
+    <div class="card">
+      <h2 class="card-title">Pittura Egizia: La Tomba di Nefertari (1290–1224 a.C.) <span class="page-badge">Pagg. 66–67</span></h2>
+      <div class="pill-row">
+        <span class="info-pill">Luogo: Valle delle Regine, Tebe</span>
+        <span class="info-pill">Scoperta: 1904 dall'italiano Ernesto Schiaparelli</span>
+        <span class="info-pill">Tecnica: Tempera su argilla e limo (3500 m²)</span>
+      </div>
+      <div class="grid-2">
+        <div class="art-box crimson">
+          <div class="art-head">Il viaggio nell'Oltretomba della regina</div>
+          <p>• Tomba sotterranea scavata nella collina: il corredo era stato saccheggiato, ma le pareti conservano splendide pitture dedicate al viaggio nell'Aldilà di <strong>Nefertari</strong> (moglie di <strong>Ramses II</strong>), vestita sempre di bianco.</p>
+          <p style="margin-top: 6px;">• Incontra le divinità: <strong>Horus</strong> la conduce per mano e <strong>Thot</strong> le offre un secchio e una piccola pala. Attorno sono dipinti i <strong>geroglifici</strong> del <em>Libro dei morti</em> e il nome della regina dentro il <strong>cartiglio giallo</strong> (ovale che racchiude un nome proprio).</p>
+          <p style="margin-top: 6px;">• Il soffitto blu scuro è decorato da centinaia di <strong>stelle dorate a cinque punte</strong> (simbolo del cielo notturno e della rinascita).</p>
+        </div>
+
+        <div class="art-box teal">
+          <div class="art-head">Le regole fisse della pittura egizia</div>
+          <p>• Figure <strong>bidimensionali</strong>, senza chiaroscuro, colorate con <strong>tinte piatte</strong> e circondate da una scura <strong>linea di contorno</strong>.</p>
+          <p style="margin-top: 6px;">• Pelle più <strong>bruna per gli uomini</strong> e più <strong>chiara per le donne</strong>. Colori prevalenti: blu, verde, rosso, giallo e nero.</p>
+          <p style="margin-top: 6px;">• <strong>Codice di rappresentazione:</strong> ogni parte del corpo è mostrata dal punto di vista che la rende più riconoscibile → <strong>volto di profilo</strong>, <strong>occhio di fronte</strong>, <strong>busto e spalle frontali</strong>, <strong>piedi, gambe e braccia di lato</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. LABORATORIO: PAROLE E OPERE ==================== -->
+  <section id="tab-allenamento" class="hidden">
+    <div class="card">
+      <h2 class="card-title">Laboratorio: Collega la Definizione o l'Opera</h2>
+      <p style="margin-bottom: 16px;">Leggi l'indizio tratto dalle pagine sull'Egitto e clicca sulla risposta esatta!</p>
+      <div id="training-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. VERIFICA FINALE ==================== -->
+  <section id="tab-verifica" class="hidden">
+    <div class="card" style="background: #fffbeb; border-color: #f59e0b;">
+      <h2 class="card-title">Verifica Finale sull'Antico Egitto (10 Quesiti)</h2>
+      <p>Scegli la risposta giusta per tutte e 10 le domande, poi premi <strong>Correggi la Verifica</strong>.</p>
+    </div>
+
+    <div id="quiz-list"></div>
+
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="action-btn" onclick="gradeQuiz()">Correggi la Verifica</button>
+      <button class="nav-btn" onclick="renderQuiz()">Ricomincia da capo</button>
+    </div>
+
+    <div id="quiz-result" class="score-banner hidden"></div>
+  </section>
+</div>
+
+<script>
+  function showTab(tabId, btn) {
+    ['storia', 'architettura', 'scultura', 'allenamento', 'verifica'].forEach(id => {
+      document.getElementById('tab-' + id).classList.add('hidden');
+    });
+    document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  // Sezione 4: Allenamento interattivo (6 quesiti rapidi)
+  const trainingItems = [
+    {
+      clue: "1. Elemento di collegamento tra il fusto cilindrico della colonna egizia e il soffitto, con la forma di una pianta di papiro:",
+      opts: ["Capitello papiriforme", "Pilone", "Cartiglio"],
+      correct: 0,
+      exp: "È il capitello papiriforme, tipico della sala ipòstila del Tempio di Amon a Karnak."
+    },
+    {
+      clue: "2. Rappresentazione della figura umana non somigliante alla realtà, ma con forme perfette, priva di segni dell'età o di espressione:",
+      opts: ["Tinta piatta", "Idealizzazione", "Bassorilievo"],
+      correct: 1,
+      exp: "È l'idealizzazione, usata per far apparire faraoni e divinità eterni e perfetti."
+    },
+    {
+      clue: "3. È l'UNICA piramide di Giza ad avere la camera funeraria al centro della struttura anziché sottoterra (alta 147 m):",
+      opts: ["Piramide di Micerino", "Piramide di Chefren", "Piramide di Cheope"],
+      correct: 2,
+      exp: "È la Piramide di Cheope, una delle Sette Meraviglie del mondo antico."
+    },
+    {
+      clue: "4. Quale fra queste opere egizie rompe la regola dell'idealizzazione e mostra un ritratto realistico ed elegante?",
+      opts: ["Il Busto di Nefertiti", "La statua di Micerino", "La Maschera di Tutankhamon"],
+      correct: 0,
+      exp: "Il Busto di Nefertiti (moglie di Akhenaton) è celebre proprio per il suo realismo."
+    },
+    {
+      clue: "5. Ovale giallo dipinto accanto alle figure nella Tomba di Nefertari che racchiude un nome proprio:",
+      opts: ["Nemes", "Shendyt", "Cartiglio"],
+      correct: 2,
+      exp: "Il cartiglio è l'ovale che racchiude e protegge il nome proprio del faraone o della regina."
+    },
+    {
+      clue: "6. Animali immaginari con corpo di leone e testa di ariete che affiancano la Via degli Dei a Karnak:",
+      opts: ["Criosfingi", "Lamassu", "Oranti"],
+      correct: 0,
+      exp: "Le 40 criosfingi (leone + ariete) fiancheggiano il viale di accesso al Tempio di Amon."
+    }
+  ];
+
+  function renderTraining() {
+    const box = document.getElementById('training-list');
+    box.innerHTML = trainingItems.map((item, idx) => `
+      <div class="match-card">
+        <div style="font-weight: 700;">${item.clue}</div>
+        <div class="opt-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt-btn" id="tr-btn-${idx}-${oIdx}" onclick="checkTrain(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="fb hidden" id="tr-fb-${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function checkTrain(idx, chosen) {
+    const item = trainingItems[idx];
+    const fb = document.getElementById(`tr-fb-${idx}`);
+    item.opts.forEach((_, i) => {
+      document.getElementById(`tr-btn-${idx}-${i}`).classList.remove('correct', 'wrong');
+    });
+    const clicked = document.getElementById(`tr-btn-${idx}-${chosen}`);
+    fb.classList.remove('hidden', 'ok', 'err');
+
+    if (chosen === item.correct) {
+      clicked.classList.add('correct');
+      fb.classList.add('ok');
+      fb.textContent = "Esatto! " + item.exp;
+    } else {
+      clicked.classList.add('wrong');
+      fb.classList.add('err');
+      fb.textContent = "Riprova! Rileggi le schede del Glossario o delle opere.";
+    }
+  }
+
+  // Sezione 5: Verifica finale (10 quesiti)
+  const quizQuestions = [
+    {
+      q: "1. Quando inizia ufficialmente la storia della civiltà egizia?",
+      opts: ["Nel 3000 a.C., con l'unificazione dell'Alto e del Basso Egitto", "Nel 332 a.C., con l'arrivo di Alessandro Magno", "Nel 1922, con la scoperta di Tutankhamon"],
+      correct: 0,
+      exp: "La storia egizia inizia nel 3000 a.C. quando l'Alto Egitto (sud) e il Basso Egitto (nord) vengono unificati."
+    },
+    {
+      q: "2. Perché lo stile dell'arte egizia rimane quasi invariato per circa 3000 anni?",
+      opts: ["Perché gli Egizi commerciavano con tutto il Mediterraneo", "Per la condizione di isolamento geografico dell'Egitto, poco influenzato dalle altre civiltà", "Perché usavano solo il marmo"],
+      correct: 1,
+      exp: "Protetto dai deserti, l'Egitto visse in isolamento subendo pochissimo le influenze esterne."
+    },
+    {
+      q: "3. Perché le piramidi di Giza sorgono sulla riva OCCIDENTALE del Nilo?",
+      opts: ["Perché a est c'erano troppe montagne", "Perché l'ovest, dove tramonta il Sole, simboleggiava la morte e l'Aldilà", "Perché era più vicino al Mar Rosso"],
+      correct: 1,
+      exp: "Tutti gli edifici funerari sorgono a ovest, nella direzione in cui tramonta il Sole."
+    },
+    {
+      q: "4. Quale caratteristica rende unica la Piramide di Cheope rispetto a tutte le altre piramidi?",
+      opts: ["È alta 70 metri", "Ha la camera funeraria al centro della struttura anziché sottoterra", "È rivestita di ceramica blu"],
+      correct: 1,
+      exp: "Cheope (147 m) è l'unica piramide ad avere la camera funeraria nel cuore della costruzione."
+    },
+    {
+      q: "5. Che cos'è una 'sala ipòstila' nel tempio egizio?",
+      opts: ["Una sala sotterranea per il sarcofago", "Una grande sala piena di colonne", "Il viale esterno con le sfingi"],
+      correct: 1,
+      exp: "Nel glossario e a Karnak, la sala ipòstila è una vasta sala colonnata (a Karnak conta 134 colonne)."
+    },
+    {
+      q: "6. Chi poteva entrare all'interno del Tempio di Amon a Karnak?",
+      opts: ["Tutti i cittadini durante le feste", "Solo i sommi sacerdoti, perché il tempio era la casa inviolabile degli dei sulla Terra", "Solo i mercanti stranieri"],
+      correct: 1,
+      exp: "Il tempio egizio non era un luogo di preghiera per il popolo: vi accedevano solo i sommi sacerdoti."
+    },
+    {
+      q: "7. Qual è la differenza tra bassorilievo e altorilievo?",
+      opts: ["Nel bassorilievo le figure sporgono poco dalla lastra; nell'altorilievo sporgono quasi del tutto", "Il bassorilievo è dipinto, l'altorilievo è in oro", "Non c'è alcuna differenza"],
+      correct: 0,
+      exp: "La statua di Micerino tra due dee è un esempio di altorilievo perché le figure sporgono quasi completamente dallo sfondo."
+    },
+    {
+      q: "8. Nella statua di Micerino (e in tutte le statue egizie di figure stanti), quale dettaglio caratterizza la posa?",
+      opts: ["Le braccia alzate verso il cielo", "Il volto sorridente e rilassato", "La posa rigida, i pugni chiusi e la gamba sinistra portata in avanti"],
+      correct: 2,
+      exp: "Tutte le figure stanti egizie hanno posa rigida, volto inespressivo, pugni chiusi e gamba sinistra avanzata."
+    },
+    {
+      q: "9. Chi scoprì nel 1904 la Tomba della regina Nefertari nella Valle delle Regine?",
+      opts: ["Howard Carter", "Ernesto Schiaparelli", "Alessandro Magno"],
+      correct: 1,
+      exp: "L'archeologo italiano Ernesto Schiaparelli scoprì la Tomba di Nefertari nel 1904 (Howard Carter scoprì invece Tutankhamon nel 1922)."
+    },
+    {
+      q: "10. Secondo le regole della pittura egizia, come viene rappresentato il corpo umano?",
+      opts: ["Completamente di profilo", "Volto di profilo, occhio di fronte, busto e spalle frontali, gambe e piedi di lato", "Con forte chiaroscuro e prospettiva"],
+      correct: 1,
+      exp: "Ogni parte del corpo è mostrata dal punto di vista che la rende più riconoscibile, con tinte piatte e linea di contorno."
+    }
+  ];
+
+  let quizAnswers = {};
+
+  function renderQuiz() {
+    quizAnswers = {};
+    const box = document.getElementById('quiz-list');
+    box.innerHTML = quizQuestions.map((item, idx) => `
+      <div class="card" style="padding: 20px;">
+        <div style="font-weight: 700; margin-bottom: 10px;">${item.q}</div>
+        <div class="opt-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt-btn" id="q-btn-${idx}-${oIdx}" onclick="pickQuiz(${idx}, ${oIdx})">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="fb hidden" id="q-fb-${idx}"></div>
+      </div>
+    `).join('');
+    document.getElementById('quiz-result').classList.add('hidden');
+  }
+
+  function pickQuiz(idx, oIdx) {
+    quizAnswers[idx] = oIdx;
+    quizQuestions[idx].opts.forEach((_, i) => {
+      document.getElementById(`q-btn-${idx}-${i}`).classList.remove('selected');
+    });
+    document.getElementById(`q-btn-${idx}-${oIdx}`).classList.add('selected');
+  }
+
+  function gradeQuiz() {
+    let score = 0;
+    quizQuestions.forEach((item, idx) => {
+      const chosen = quizAnswers[idx];
+      const fb = document.getElementById(`q-fb-${idx}`);
+      fb.classList.remove('hidden', 'ok', 'err');
+
+      item.opts.forEach((_, i) => {
+        const btn = document.getElementById(`q-btn-${idx}-${i}`);
+        btn.classList.remove('selected', 'correct', 'wrong');
+        if (i === item.correct) btn.classList.add('correct');
+      });
+
+      if (chosen === item.correct) {
+        score++;
+        fb.classList.add('ok');
+        fb.textContent = "Esatto! " + item.exp;
+      } else {
+        if (chosen !== undefined) {
+          document.getElementById(`q-btn-${idx}-${chosen}`).classList.add('wrong');
+        }
+        fb.classList.add('err');
+        fb.textContent = "Attenzione: " + item.exp;
+      }
+    });
+
+    const banner = document.getElementById('quiz-result');
+    banner.classList.remove('hidden');
+    banner.innerHTML = `Risultato Verifica: ${score} su ${quizQuestions.length} (Voto: ${score}/10)`;
+  }
+
+  // Avvio
+  renderTraining();
+  renderQuiz();
+</script>
+</body>
+</html>
