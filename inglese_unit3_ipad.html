@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>English Studio Unit 3 • iPad Edition</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef4ff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --teal: #0f766e;
+      --teal-light: #ccfbf1;
+      --amber: #b45309;
+      --amber-light: #fef3c7;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --red: #b91c1c;
+      --red-light: #fee2e2;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --letter-spacing: normal;
+      --word-spacing: normal;
+      --line-height: 1.65;
+    }
+
+    body.high-legibility {
+      --font-main: "Verdana", "Trebuchet MS", "Arial", sans-serif;
+      --letter-spacing: 0.06em;
+      --word-spacing: 0.14em;
+      --line-height: 1.9;
+      --bg: #fdfbf7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      line-height: var(--line-height);
+      padding-bottom: 60px;
+      font-size: 18px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0d9488 100%);
+      color: white;
+      padding: 24px 20px 36px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    header h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .accessibility-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      background: rgba(255,255,255,0.16);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .acc-btn {
+      background: white;
+      color: var(--primary-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .acc-btn.active {
+      background: #fef08a;
+      color: #713f12;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Main Tabs for iPad */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: -24px auto 26px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2.5px solid var(--border);
+      padding: 16px 14px;
+      border-radius: 16px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cards & Blocks */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--surface-soft);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-letter {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .audio-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 2px solid #93c5fd;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.1s;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.96);
+    }
+
+    .audio-btn.small {
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      border-radius: 10px;
+    }
+
+    /* Prepositions Interactive Visual Stage */
+    .prep-stage {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .prep-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .prep-chip {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+
+    .prep-chip span.it {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .prep-chip.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary-dark);
+      transform: scale(1.03);
+    }
+
+    .prep-chip.active span.it {
+      color: #dbeafe;
+    }
+
+    /* Grammar Tables */
+    .grammar-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 1rem;
+    }
+
+    .grammar-table th, .grammar-table td {
+      border: 1.5px solid var(--border);
+      padding: 13px 14px;
+      text-align: left;
+    }
+
+    .grammar-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .highlight-en {
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .highlight-red {
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .highlight-green {
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .alert-box {
+      background: var(--amber-light);
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 16px;
+    }
+
+    .alert-box h4 {
+      color: #92400e;
+      margin-bottom: 6px;
+      font-size: 1.08rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    /* Vocabulary Section */
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .cat-pill {
+      background: white;
+      border: 2px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--teal);
+      color: white;
+      border-color: var(--teal);
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: var(--surface);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .vocab-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .vocab-emoji {
+      font-size: 3rem;
+      line-height: 1.1;
+    }
+
+    .vocab-en {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .vocab-it {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .vocab-ex {
+      font-size: 0.9rem;
+      background: var(--surface-soft);
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--text);
+    }
+
+    /* Quiz Section */
+    .quiz-top-bar {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      font-size: 1rem;
+      font-weight: 700;
+      background: white;
+      color: var(--text);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #0d9488);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .q-visual-cue {
+      font-size: 3.4rem;
+      text-align: center;
+      margin: 10px 0 14px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px dashed #cbd5e1;
+    }
+
+    .q-prompt {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .opt-btn {
+      background: #f8fafc;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .opt-btn.correct {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: #14532d;
+    }
+
+    .opt-btn.wrong {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    .feedback-box {
+      margin-top: 22px;
+      border-radius: 16px;
+      padding: 20px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .feedback-box.ok {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .feedback-box.ko {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .rule-card {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .oral-box {
+      background: #fffbeb;
+      border-left: 5px solid #d97706;
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 12px;
+      color: #78350f;
+    }
+
+    .primary-action {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 680px) {
+      .main-tabs { grid-template-columns: 1fr; }
+      body { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🇬🇧 English Studio • Unit 3 (Pages 74–76 & 83)</h1>
+  <p>Grammatica visiva, pronuncia audio e lessico della casa per prepararsi all'interrogazione.</p>
+  <div class="accessibility-bar">
+    <button class="acc-btn" id="legibility-btn" onclick="toggleLegibility()">
+      👁️ Font Alta Leggibilità: OFF
+    </button>
+    <button class="acc-btn" id="slow-audio-btn" onclick="toggleAudioSpeed()">
+      🐢 Velocità Audio: Normale
+    </button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="main-tabs">
+    <button class="tab-btn active" id="tab-grammar" onclick="switchTab('grammar')">
+      📐 1. Schemi di Grammatica
+    </button>
+    <button class="tab-btn" id="tab-vocab" onclick="switchTab('vocab')">
+      🏠 2. Lessico & Audio (46 Parole)
+    </button>
+    <button class="tab-btn" id="tab-quiz" onclick="switchTab('quiz')">
+      🎯 3. Quiz di Studio Guidato
+    </button>
+  </div>
+
+  <!-- ==================== SEZIONE 1: GRAMMATICA ==================== -->
+  <section id="sec-grammar">
+
+    <!-- A: PREPOSITIONS OF PLACE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="badge-letter">A</div>
+          <h2 class="card-title">Prepositions of place (Preposizioni di luogo)</h2>
+        </div>
+        <button class="audio-btn" onclick="speak('It is on the fridge behind you.')">
+          🔊 Ascolta esempio
+        </button>
+      </div>
+
+      <p>Tocca una preposizione qui sotto per vedere dove si trova la pallina rispetto alla scatola e ascoltare la pronuncia inglese:</p>
+
+      <div class="prep-stage">
+        <svg id="prep-svg" width="380" height="200" viewBox="0 0 380 200" style="max-width:100%; height:auto;">
+          <!-- Floor -->
+          <line x1="20" y1="172" x2="360" y2="172" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <!-- Main Box -->
+          <rect id="box-main" x="145" y="88" width="90" height="74" rx="10" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+          <text x="190" y="130" text-anchor="middle" font-weight="bold" fill="#78350f" font-size="15">BOX</text>
+          <!-- Second Box (only visible for between / opposite) -->
+          <g id="box-second" class="hidden">
+            <rect x="255" y="88" width="75" height="74" rx="10" fill="#fde68a" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5"/>
+            <text x="292" y="130" text-anchor="middle" font-weight="bold" fill="#78350f" font-size="13">BOX 2</text>
+          </g>
+          <!-- Ball / Bird indicator -->
+          <g id="ball-group" transform="translate(190, 68)">
+            <circle cx="0" cy="0" r="18" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+            <circle cx="-5" cy="-5" r="4" fill="#93c5fd"/>
+          </g>
+        </svg>
+        <div id="prep-caption" style="font-size:1.18rem; font-weight:800; color:var(--primary-dark); margin-top:6px;">
+          ON = sopra (con contatto, appoggiato su)
+        </div>
+        <div id="prep-example" style="font-size:1rem; color:var(--muted); margin-top:2px;">
+          Es. <em>My book is <strong>on</strong> my desk.</em> (Il mio libro è sulla scrivania)
+        </div>
+      </div>
+
+      <div class="prep-buttons-grid" id="prep-grid"></div>
+
+      <div class="alert-box">
+        <h4>⚠️ Attenzione alle differenze più chieste all'interrogazione!</h4>
+        <ul style="padding-left:20px; margin-top:6px;">
+          <li><strong>ON vs ABOVE:</strong> <em>on</em> significa sopra <strong>appoggiato</strong> (<em>The book is on the desk</em>); <em>above</em> significa sopra <strong>sospeso / più in alto</strong> senza toccare (<em>The mirror is above the washbasin</em>).</li>
+          <li><strong>IN FRONT OF vs OPPOSITE:</strong> <em>in front of</em> = davanti (nello stesso verso, es. in fila); <em>opposite</em> = di fronte, faccia a faccia, dall'altra parte (es. <em>opposite the park</em>).</li>
+          <li><strong>NEXT TO vs NEAR:</strong> <em>next to</em> = proprio accanto, attaccato; <em>near</em> = vicino (nei dintorni, non per forza attaccato).</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- B & C: THERE IS / THERE ARE -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="badge-letter">B-C</div>
+          <h2 class="card-title">There is / There are (C'è / Ci sono)</h2>
+        </div>
+        <button class="audio-btn" onclick="speak('There is a chair here. There are two books on the table.')">
+          🔊 Ascolta frasi
+        </button>
+      </div>
+
+      <table class="grammar-table">
+        <thead>
+          <tr>
+            <th>Forma</th>
+            <th>Singolare (1 cosa)</th>
+            <th>Plurale (2 o più cose)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Affermativa (+)</strong></td>
+            <td>
+              <span class="highlight-en">There is</span> / <span class="highlight-en">There's</span> a book on the table.
+              <button class="audio-btn small" onclick="speak('There is a book on the table')">🔊</button>
+            </td>
+            <td>
+              <span class="highlight-en">There are</span> two books on the table. <em>(NON si contrae!)</em>
+              <button class="audio-btn small" onclick="speak('There are two books on the table')">🔊</button>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Negativa (-)</strong></td>
+            <td>
+              <span class="highlight-red">There isn't</span> (There is not) a book.
+              <button class="audio-btn small" onclick="speak('There is not a book')">🔊</button>
+            </td>
+            <td>
+              <span class="highlight-red">There aren't</span> (There are not) <span class="highlight-red">any</span> books.
+              <button class="audio-btn small" onclick="speak('There are not any books')">🔊</button>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Interrogativa (?)</strong></td>
+            <td>
+              <span class="highlight-en">Is there</span> a book on the table?
+              <button class="audio-btn small" onclick="speak('Is there a book on the table?')">🔊</button>
+            </td>
+            <td>
+              <span class="highlight-en">Are there</span> <span class="highlight-red">any</span> books on the table?
+              <button class="audio-btn small" onclick="speak('Are there any books on the table?')">🔊</button>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Risposte brevi</strong></td>
+            <td>
+              <span class="highlight-green">Yes, there is.</span> / <span class="highlight-red">No, there isn't.</span>
+            </td>
+            <td>
+              <span class="highlight-green">Yes, there are.</span> / <span class="highlight-red">No, there aren't.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert-box">
+        <h4>👀 Regola "Look!" (Pag. 74 - Es. 6): Gli elenchi di oggetti!</h4>
+        <p>Quando elenchi più oggetti dopo <em>there is / there are</em>, devi guardare <strong>SOLO IL PRIMO OGGETTO</strong> dell'elenco:</p>
+        <ul style="padding-left:20px; margin-top:6px;">
+          <li>Se il primo oggetto è <strong>singolare</strong> → usa <span class="highlight-en">There is</span>:<br>
+            <em><strong>There is</strong> <u>a table</u> and four chairs.</em> <button class="audio-btn small" onclick="speak('There is a table and four chairs')">🔊</button>
+          </li>
+          <li style="margin-top:6px;">Se il primo oggetto è <strong>plurale</strong> → usa <span class="highlight-en">There are</span>:<br>
+            <em><strong>There are</strong> <u>four chairs</u> and a table.</em> <button class="audio-btn small" onclick="speak('There are four chairs and a table')">🔊</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- D: SOME / ANY -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <div class="badge-letter">D</div>
+          <h2 class="card-title">Some / Any (Dei, degli, delle, alcuni/e)</h2>
+        </div>
+        <button class="audio-btn" onclick="speak('There are some pens on the bookcase. Are there any pens?')">
+          🔊 Ascolta regola
+        </button>
+      </div>
+
+      <p>Si usano <strong>some</strong> e <strong>any</strong> davanti ai sostantivi plurali quando non diciamo il numero esatto (quantità indefinita):</p>
+
+      <div class="two-col">
+        <div class="mini-card" style="border-color:#86efac; background:#f0fdf4;">
+          <h3 style="color:var(--green); margin-bottom:8px;">✅ SOME → Frasi AFFERMATIVE (+)</h3>
+          <p>Si usa <strong>SOLO nelle frasi affermative</strong>.</p>
+          <p style="margin-top:8px;">Es: <em>There are <strong>some</strong> pens on the bookcase.</em><br>(Ci sono delle penne sulla libreria)</p>
+          <button class="audio-btn small" style="margin-top:8px;" onclick="speak('There are some pens on the bookcase')">🔊 Ascolta</button>
+        </div>
+
+        <div class="mini-card" style="border-color:#fca5a5; background:#fef2f2;">
+          <h3 style="color:var(--red); margin-bottom:8px;">❌❓ ANY → NEGATIVE (-) e DOMANDE (?)</h3>
+          <p>Si usa nelle frasi <strong>negative</strong> e nelle <strong>domande</strong>.</p>
+          <p style="margin-top:8px;">Neg: <em>There aren't <strong>any</strong> pens.</em><br>Dom: <em>Are there <strong>any</strong> pens?</em></p>
+          <button class="audio-btn small" style="margin-top:8px;" onclick="speak('There are not any pens. Are there any pens?')">🔊 Ascolta</button>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <h4>💡 Trucco per non scambiarli mai (Es. 15 e 16 pag. 76):</h4>
+        <p>Guarda sempre il segno alla fine o il verbo della frase:<br>
+        • C'è il punto interrogativo <strong>?</strong> oppure <strong>n't</strong> (<em>aren't</em>)? → Metti sempre <strong>ANY</strong>!<br>
+        • La frase è positiva (<em>There are...</em>) senza <em>not</em> e senza <em>?</em> → Metti <strong>SOME</strong>!</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== SEZIONE 2: LESSICO & AUDIO ==================== -->
+  <section id="sec-vocab" class="hidden">
+    <div class="card" style="padding:18px 20px;">
+      <p style="margin-bottom:12px; font-weight:700;">Filtra per gruppo di parole (Wordlist & Word bank - Pagina 83):</p>
+      <div class="cat-pills" id="vocab-cats">
+        <button class="cat-pill active" onclick="filterVocab('all', this)">Tutte (46)</button>
+        <button class="cat-pill" onclick="filterVocab('Rooms', this)">🚪 Rooms (Stanze)</button>
+        <button class="cat-pill" onclick="filterVocab('Furniture', this)">🛋️ Furniture (Mobili)</button>
+        <button class="cat-pill" onclick="filterVocab('Parts', this)">🏡 Parts of a house</button>
+        <button class="cat-pill" onclick="filterVocab('Furnishings', this)">🖼️ Furnishings (Arredi)</button>
+        <button class="cat-pill" onclick="filterVocab('Appliances', this)">🔌 Appliances (Elettrodomestici)</button>
+      </div>
+    </div>
+
+    <div class="vocab-grid" id="vocab-grid"></div>
+  </section>
+
+  <!-- ==================== SEZIONE 3: QUIZ GUIDATO ==================== -->
+  <section id="sec-quiz" class="hidden">
+    <div class="quiz-top-bar">
+      <div>
+        <label for="quiz-mode-select" style="font-weight:800; margin-right:8px;">Cosa vuoi allenare?</label>
+        <select id="quiz-mode-select" class="quiz-select" onchange="startQuiz()">
+          <option value="all">🌟 Misto Completo: Grammatica + Lessico (28 domande)</option>
+          <option value="grammar">📐 Solo Grammatica: Preposizioni, There is/are, Some/Any (16 domande)</option>
+          <option value="vocab">🏠 Solo Lessico della Casa: Wordlist & Word Bank (12 domande)</option>
+        </select>
+      </div>
+      <div style="font-weight:800; color:var(--primary-dark); font-size:1.1rem;" id="quiz-score-label">
+        Punteggio: 0 / 0
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="quiz-progress"></div>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </section>
+</div>
+
+<script>
+  // ==================== SPEECH SYNTHESIS (EN-GB) ====================
+  let slowAudio = false;
+
+  function toggleAudioSpeed() {
+    slowAudio = !slowAudio;
+    const btn = document.getElementById('slow-audio-btn');
+    btn.textContent = slowAudio ? '🐢 Velocità Audio: Lenta (0.75x)' : '🐢 Velocità Audio: Normale';
+    btn.classList.toggle('active', slowAudio);
+  }
+
+  function toggleLegibility() {
+    document.body.classList.toggle('high-legibility');
+    const active = document.body.classList.contains('high-legibility');
+    const btn = document.getElementById('legibility-btn');
+    btn.textContent = active ? '👁️ Font Alta Leggibilità: ON' : '👁️ Font Alta Leggibilità: OFF';
+    btn.classList.toggle('active', active);
+  }
+
+  function speak(text) {
+    if (!('speechSynthesis' in window)) {
+      alert("Il tuo browser non supporta la sintesi vocale.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-GB';
+    utter.rate = slowAudio ? 0.72 : 0.95;
+    window.speechSynthesis.speak(utter);
+  }
+
+  // ==================== TABS ====================
+  function switchTab(tab) {
+    ['grammar', 'vocab', 'quiz'].forEach(t => {
+      document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
+      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    });
+    if (tab === 'quiz' && quizList.length === 0) {
+      startQuiz();
+    }
+  }
+
+  // ==================== PREPOSITIONS INTERACTIVE DATA ====================
+  const prepositionsData = [
+    {
+      en: "on",
+      it: "su, sopra (appoggiato)",
+      bx: 190, by: 68, secondBox: false, opacity: 1,
+      ex: "My book is <strong>on</strong> my desk.",
+      speakEx: "My book is on my desk."
+    },
+    {
+      en: "in",
+      it: "in, dentro",
+      bx: 190, by: 125, secondBox: false, opacity: 0.45,
+      ex: "The pencil is <strong>in</strong> my bag.",
+      speakEx: "The pencil is in my bag."
+    },
+    {
+      en: "under",
+      it: "sotto",
+      bx: 190, by: 158, secondBox: false, opacity: 1,
+      ex: "My bag is <strong>under</strong> my desk.",
+      speakEx: "My bag is under my desk."
+    },
+    {
+      en: "above",
+      it: "sopra (senza contatto)",
+      bx: 190, by: 36, secondBox: false, opacity: 1,
+      ex: "The mirror is <strong>above</strong> the washbasin.",
+      speakEx: "The mirror is above the washbasin."
+    },
+    {
+      en: "next to",
+      it: "accanto a, di fianco a",
+      bx: 124, by: 145, secondBox: false, opacity: 1,
+      ex: "The chair is <strong>next to</strong> the bed.",
+      speakEx: "The chair is next to the bed."
+    },
+    {
+      en: "near",
+      it: "vicino a",
+      bx: 75, by: 145, secondBox: false, opacity: 1,
+      ex: "My house is <strong>near</strong> the school.",
+      speakEx: "My house is near the school."
+    },
+    {
+      en: "between",
+      it: "tra, in mezzo a (due)",
+      bx: 245, by: 135, secondBox: true, opacity: 1,
+      ex: "The desk is <strong>between</strong> the door and the bookcase.",
+      speakEx: "The desk is between the door and the bookcase."
+    },
+    {
+      en: "in front of",
+      it: "davanti a",
+      bx: 190, by: 148, secondBox: false, opacity: 1,
+      ex: "The car is <strong>in front of</strong> the house.",
+      speakEx: "The car is in front of the house."
+    },
+    {
+      en: "opposite",
+      it: "di fronte a (faccia a faccia)",
+      bx: 292, by: 68, secondBox: true, opacity: 1,
+      ex: "The school is <strong>opposite</strong> the park.",
+      speakEx: "The school is opposite the park."
+    },
+    {
+      en: "behind",
+      it: "dietro a",
+      bx: 145, by: 95, secondBox: false, opacity: 0.4,
+      ex: "Our garden is <strong>behind</strong> our house.",
+      speakEx: "Our garden is behind our house."
+    }
+  ];
+
+  function renderPrepositions() {
+    const grid = document.getElementById('prep-grid');
+    grid.innerHTML = prepositionsData.map((p, i) => `
+      <button class="prep-chip ${i === 0 ? 'active' : ''}" id="prep-btn-${i}" onclick="selectPrep(${i})">
+        <span>🔊 ${p.en}</span>
+        <span class="it">${p.it}</span>
+      </button>
+    `).join('');
+  }
+
+  function selectPrep(idx) {
+    const p = prepositionsData[idx];
+    document.querySelectorAll('.prep-chip').forEach(b => b.classList.remove('active'));
+    document.getElementById(`prep-btn-${idx}`).classList.add('active');
+
+    const ball = document.getElementById('ball-group');
+    ball.setAttribute('transform', `translate(${p.bx}, ${p.by})`);
+    ball.style.opacity = p.opacity;
+
+    const box2 = document.getElementById('box-second');
+    box2.classList.toggle('hidden', !p.secondBox);
+
+    document.getElementById('prep-caption').textContent = `${p.en.toUpperCase()} = ${p.it}`;
+    document.getElementById('prep-example').innerHTML = `Es. <em>${p.ex}</em>`;
+
+    speak(p.en);
+  }
+
+  // ==================== VOCABULARY DATABASE (46 WORDS - PAGE 83) ====================
+  const vocabDB = [
+    // Rooms (7)
+    { cat: "Rooms", emoji: "🛁", en: "bathroom", it: "bagno", ex: "The mirror is in the bathroom." },
+    { cat: "Rooms", emoji: "🛏️", en: "bedroom", it: "camera da letto", ex: "There's a small desk in my bedroom." },
+    { cat: "Rooms", emoji: "🍽️", en: "dining room", it: "sala da pranzo", ex: "There is a big table in the dining room." },
+    { cat: "Rooms", emoji: "🚪", en: "hall", it: "ingresso, entrata", ex: "My shoes are in the hall." },
+    { cat: "Rooms", emoji: "🍳", en: "kitchen", it: "cucina", ex: "There aren't any pens in the kitchen." },
+    { cat: "Rooms", emoji: "🛋️", en: "living room", it: "soggiorno", ex: "There's a sofa in the living room." },
+    { cat: "Rooms", emoji: "🪜", en: "stairs", it: "scale", ex: "The stairs go upstairs." },
+
+    // Furniture (14)
+    { cat: "Furniture", emoji: "💺", en: "armchair", it: "poltrona", ex: "There is a red armchair near the sofa." },
+    { cat: "Furniture", emoji: "🛁", en: "bath", it: "vasca da bagno", ex: "Is there a bath in your bathroom?" },
+    { cat: "Furniture", emoji: "🛏️", en: "bed", it: "letto", ex: "There's a window near the bed." },
+    { cat: "Furniture", emoji: "📚", en: "bookcase", it: "libreria", ex: "There are some books on the bookcase." },
+    { cat: "Furniture", emoji: "🪑", en: "chairs", it: "sedie", ex: "There are four chairs and a table." },
+    { cat: "Furniture", emoji: "🗄️", en: "chest of drawers", it: "cassettone", ex: "There is a chest of drawers in the room." },
+    { cat: "Furniture", emoji: "☕", en: "coffee table", it: "tavolino da caffè", ex: "The magazines are on the coffee table." },
+    { cat: "Furniture", emoji: "🔥", en: "cooker", it: "fornello, cucina", ex: "The cooker is next to the sink." },
+    { cat: "Furniture", emoji: "🚪", en: "cupboard", it: "armadietto (della cucina)", ex: "There's a secret cupboard behind the mirror." },
+    { cat: "Furniture", emoji: "🧊", en: "fridge", it: "frigorifero", ex: "It's on the fridge behind you." },
+    { cat: "Furniture", emoji: "🪞", en: "mirror", it: "specchio", ex: "The mirror is above the washbasin." },
+    { cat: "Furniture", emoji: "🚿", en: "shower", it: "doccia", ex: "There is a shower in the bathroom." },
+    { cat: "Furniture", emoji: "🚰", en: "sink", it: "lavandino (della cucina)", ex: "The sink is under the window." },
+    { cat: "Furniture", emoji: "🛋️", en: "sofa", it: "sofà, divano", ex: "There is a big sofa in the living room." },
+    { cat: "Furniture", emoji: "🪵", en: "table", it: "tavolo", ex: "There are two books on the table." },
+    { cat: "Furniture", emoji: "🚽", en: "toilet", it: "gabinetto", ex: "The toilet is next to the bath." },
+    { cat: "Furniture", emoji: "🧥", en: "wardrobe", it: "armadio", ex: "There isn't a wardrobe in this bedroom." },
+    { cat: "Furniture", emoji: "🧼", en: "washbasin", it: "lavandino (del bagno)", ex: "The mirror is above the washbasin." },
+
+    // Parts of a house (11)
+    { cat: "Parts", emoji: "🚪", en: "door", it: "porta", ex: "The desk is between the door and the bookcase." },
+    { cat: "Parts", emoji: "⬇️", en: "downstairs", it: "al piano di sotto", ex: "The kitchen is downstairs." },
+    { cat: "Parts", emoji: "⬆️", en: "upstairs", it: "al piano di sopra", ex: "The bedrooms are upstairs." },
+    { cat: "Parts", emoji: "🧱", en: "wall", it: "muro, parete", ex: "The new poster is on the wall." },
+    { cat: "Parts", emoji: "🪟", en: "window", it: "finestra", ex: "There is a window in my room." },
+    { cat: "Parts", emoji: "🏚️", en: "attic", it: "soffitta, mansarda", ex: "Old boxes are in the attic." },
+    { cat: "Parts", emoji: "🌇", en: "balcony", it: "balcone", ex: "There are flowers on the balcony." },
+    { cat: "Parts", emoji: "🟫", en: "floor", it: "pavimento / piano (di una casa)", ex: "My bag is on the floor." },
+    { cat: "Parts", emoji: "🚗", en: "garage", it: "garage", ex: "The car is in the garage." },
+    { cat: "Parts", emoji: "🌳", en: "garden", it: "giardino", ex: "Our garden is behind our house." },
+    { cat: "Parts", emoji: "🏠", en: "roof", it: "tetto", ex: "The bird is on the roof." },
+
+    // Furnishings (8)
+    { cat: "Furnishings", emoji: "🪟", en: "blind", it: "tapparella, tenda a rullo", ex: "Close the blind at night." },
+    { cat: "Furnishings", emoji: "🧶", en: "carpet", it: "moquette", ex: "There is a soft carpet on the floor." },
+    { cat: "Furnishings", emoji: "🎭", en: "curtains", it: "tende, tendine", ex: "The curtains are next to the window." },
+    { cat: "Furnishings", emoji: "🛋️", en: "cushion", it: "cuscino (da divano)", ex: "There are three cushions on the sofa." },
+    { cat: "Furnishings", emoji: "💡", en: "lamp", it: "lampada", ex: "There is a lamp on my desk." },
+    { cat: "Furnishings", emoji: "🖼️", en: "picture", it: "quadro, immagine", ex: "There is a nice picture on the wall." },
+    { cat: "Furnishings", emoji: "🟥", en: "rug", it: "tappeto", ex: "There is a small rug under the coffee table." },
+    { cat: "Furnishings", emoji: "📚", en: "shelf", it: "scaffale, mensola", ex: "There are some books on the shelf." },
+
+    // Appliances (8)
+    { cat: "Appliances", emoji: "🍽️", en: "dishwasher", it: "lavastoviglie", ex: "The dishwasher is in the kitchen." },
+    { cat: "Appliances", emoji: "❄️", en: "freezer", it: "freezer, congelatore", ex: "The ice cream is in the freezer." },
+    { cat: "Appliances", emoji: "👕", en: "iron", it: "ferro da stiro", ex: "Where is the iron?" },
+    { cat: "Appliances", emoji: "🫖", en: "kettle", it: "bollitore", ex: "The kettle is for tea." },
+    { cat: "Appliances", emoji: "🍲", en: "microwave", it: "(forno a) microonde", ex: "The microwave is next to the fridge." },
+    { cat: "Appliances", emoji: "🍞", en: "toaster", it: "tostapane", ex: "The toaster is on the kitchen table." },
+    { cat: "Appliances", emoji: "🧹", en: "vacuum cleaner", it: "aspirapolvere", ex: "The vacuum cleaner is in the cupboard." },
+    { cat: "Appliances", emoji: "🧺", en: "washing machine", it: "lavatrice", ex: "The washing machine is in the bathroom." }
+  ];
+
+  function renderVocab(category = 'all') {
+    const grid = document.getElementById('vocab-grid');
+    const items = category === 'all' ? vocabDB : vocabDB.filter(v => v.cat === category);
+
+    grid.innerHTML = items.map(v => `
+      <div class="vocab-card">
+        <div>
+          <div class="vocab-emoji">${v.emoji}</div>
+          <div class="vocab-en">${v.en}</div>
+          <div class="vocab-it">${v.it}</div>
+        </div>
+        <div class="vocab-ex"><em>"${v.ex}"</em></div>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <button class="audio-btn small" onclick="speak('${v.en.replace(/'/g, "\'")}')">🔊 Parola</button>
+          <button class="audio-btn small" style="background:#f0fdfa; border-color:#5eead4; color:#0f766e;" onclick="speak('${v.ex.replace(/'/g, "\'")}')">🗣️ Frase</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterVocab(cat, btn) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderVocab(cat);
+  }
+
+  // ==================== GUIDED STUDY QUIZ (28 QUESTIONS) ====================
+  const quizDB = [
+    // GRAMMAR (16)
+    {
+      type: "grammar",
+      cue: "🖼️ ⬆️ 🚰",
+      prompt: "Completa la frase (Es. 2 pag. 74): 'The mirror is in the bathroom, _____ the washbasin.'",
+      options: ["above", "under", "in"],
+      correct: 0,
+      speakSentence: "The mirror is in the bathroom, above the washbasin.",
+      rule: "Lo specchio (mirror) è appeso al muro più in alto rispetto al lavandino (washbasin) senza toccarlo: si usa ABOVE ('sopra, sospeso').",
+      oralTip: "«Uso 'above' perché lo specchio si trova più in alto rispetto al lavandino senza esservi appoggiato sopra.»"
+    },
+    {
+      type: "grammar",
+      cue: "🖼️ ➡️ 🧱",
+      prompt: "Completa la frase (Es. 2 pag. 74): 'The new poster is _____ the wall.'",
+      options: ["in", "on", "under"],
+      correct: 1,
+      speakSentence: "The new poster is on the wall.",
+      rule: "In inglese tutto ciò che è appeso o attaccato a una parete (poster, quadri, specchi) è a contatto con la superficie del muro, quindi si usa sempre ON ('su / sulla parete').",
+      oralTip: "«Anche se in italiano diciamo 'al muro', in inglese si dice 'on the wall' perché il poster è appoggiato sulla superficie della parete.»"
+    },
+    {
+      type: "grammar",
+      cue: "🏫 🛣️ 🌳",
+      prompt: "La scuola si trova dall'altra parte della strada rispetto al parco (faccia a faccia). Quale preposizione usi?",
+      options: ["between", "opposite", "under"],
+      correct: 1,
+      speakSentence: "The school is opposite the park.",
+      rule: "OPPOSITE significa 'di fronte a' (dall'altra parte di una strada o di un tavolo, faccia a faccia). BETWEEN invece significa 'in mezzo a due cose'.",
+      oralTip: "«Uso 'opposite' perché la scuola e il parco sono uno di fronte all'altro, dall'altra parte della strada.»"
+    },
+    {
+      type: "grammar",
+      cue: "🚪 ⬅️ 🖥️ ➡️ 📚",
+      prompt: "Completa (Es. 2 pag. 74): 'The desk is _____ the door and the bookcase.'",
+      options: ["between", "on", "in"],
+      correct: 0,
+      speakSentence: "The desk is between the door and the bookcase.",
+      rule: "Quando un oggetto si trova in mezzo a DUE elementi ('the door AND the bookcase'), la preposizione corretta è sempre BETWEEN.",
+      oralTip: "«Uso 'between' perché la scrivania si trova esattamente in mezzo a due elementi: la porta e la libreria.»"
+    },
+    {
+      type: "grammar",
+      cue: "🎒 ⬇️ 🖥️",
+      prompt: "Completa: 'My bag is _____ my desk.' (Lo zaino è sotto la scrivania)",
+      options: ["opposite", "under", "above"],
+      correct: 1,
+      speakSentence: "My bag is under my desk.",
+      rule: "UNDER significa 'sotto'. È il contrario di ON / ABOVE.",
+      oralTip: "«'Under' indica che lo zaino si trova sotto il piano della scrivania.»"
+    },
+    {
+      type: "grammar",
+      cue: "🖊️🖊️🖊️ (3 penne)",
+      prompt: "Attenzione al tranello! Completa: 'In my bag _____ three red pencils.'",
+      options: ["there's", "there are", "is there"],
+      correct: 1,
+      speakSentence: "In my bag there are three red pencils.",
+      rule: "'Three red pencils' (tre matite rosse) è PLURALE! Con il plurale si usa sempre THERE ARE (mai 'there's', che vale solo per il singolare!).",
+      oralTip: "«Uso 'there are' perché 'three red pencils' è un sostantivo plurale.»"
+    },
+    {
+      type: "grammar",
+      cue: "🪑🪑🪑 (3 sedie) + 🪵 (1 tavolo)",
+      prompt: "Regola LOOK! (Es. 6 pag. 74): '_____ three chairs and a table.'",
+      options: ["There is", "There are", "There isn't"],
+      correct: 1,
+      speakSentence: "There are three chairs and a table.",
+      rule: "Negli elenchi comanda il PRIMO elemento! Qui il primo elemento è 'three chairs' (plurale), quindi devi usare THERE ARE.",
+      oralTip: "«Anche se alla fine c'è 'a table' al singolare, guardo il primo elemento dell'elenco: 'three chairs' è plurale, quindi uso 'there are'.»"
+    },
+    {
+      type: "grammar",
+      cue: "🪵 (1 tavolo) + 🪑🪑🪑🪑 (4 sedie)",
+      prompt: "Regola LOOK! (Pag. 74): '_____ a table and four chairs.'",
+      options: ["There is", "There are", "Are there"],
+      correct: 0,
+      speakSentence: "There is a table and four chairs.",
+      rule: "Qui il PRIMO elemento dell'elenco è 'a table' (singolare)! Quindi in inglese si usa THERE IS, anche se dopo ci sono quattro sedie.",
+      oralTip: "«In inglese il verbo si accorda con il primo elemento dell'elenco: poiché 'a table' è singolare, uso 'there is'.»"
+    },
+    {
+      type: "grammar",
+      cue: "❓📚📚",
+      prompt: "Completa la domanda (Es. 10 pag. 75): '_____ twenty students in your class?'",
+      options: ["Is there", "Are there", "There are"],
+      correct: 1,
+      speakSentence: "Are there twenty students in your class?",
+      rule: "È una domanda (c'è il '?') e 'twenty students' è plurale: nella forma interrogativa il verbo va PRIMA di 'there' → ARE THERE?",
+      oralTip: "«Nelle domande inverto verbo e 'there': siccome 'twenty students' è plurale, chiedo 'Are there...?'»"
+    },
+    {
+      type: "grammar",
+      cue: "❓🪞 (1 specchio)",
+      prompt: "Completa la domanda (Es. 10 pag. 75): '_____ a mirror in your school?'",
+      options: ["Are there", "Is there", "There is"],
+      correct: 1,
+      speakSentence: "Is there a mirror in your school?",
+      rule: "'A mirror' è singolare e la frase è una domanda: si usa IS THERE?",
+      oralTip: "«Per chiedere se c'è una cosa sola al singolare uso 'Is there...?'»"
+    },
+    {
+      type: "grammar",
+      cue: "❓✏️✏️ → ❌ NO",
+      prompt: "Risposta breve (Pag. 75): 'Are there any pens?' — 'No, _____.'",
+      options: ["there isn't", "there aren't", "there not"],
+      correct: 1,
+      speakSentence: "No, there aren't.",
+      rule: "La domanda inizia con 'Are there...?' (plurale), quindi la risposta breve negativa deve usare lo stesso ausiliare al plurale: 'No, there aren't.'",
+      oralTip: "«Rispondo 'No, there aren't' perché la domanda era al plurale ('Are there...?').»"
+    },
+    {
+      type: "grammar",
+      cue: "➕✏️✏️ (Frase affermativa)",
+      prompt: "Scegli tra SOME e ANY (Es. 16 pag. 76): 'There are _____ pencils in my bag.'",
+      options: ["some", "any", "a"],
+      correct: 0,
+      speakSentence: "There are some pencils in my bag.",
+      rule: "La frase è AFFERMATIVA (+) e 'pencils' è plurale: nelle frasi affermative si usa sempre SOME (mai 'any'!).",
+      oralTip: "«Uso 'some' perché la frase è affermativa e indica una quantità indefinita al plurale.»"
+    },
+    {
+      type: "grammar",
+      cue: "➖🎮🎮 (Frase negativa)",
+      prompt: "Scegli tra SOME e ANY (Es. 16 pag. 76): 'There aren't _____ games on his computer.'",
+      options: ["some", "any", "one"],
+      correct: 1,
+      speakSentence: "There aren't any games on his computer.",
+      rule: "C'è 'aren't' (frase NEGATIVA)! Nelle frasi negative si usa sempre ANY.",
+      oralTip: "«Uso 'any' perché la frase è negativa ('There aren't...').»"
+    },
+    {
+      type: "grammar",
+      cue: "❓🖼️🖼️ (Domanda)",
+      prompt: "Scegli tra SOME e ANY (Es. 16 pag. 76): 'Are there _____ posters in your room?'",
+      options: ["some", "any", "an"],
+      correct: 1,
+      speakSentence: "Are there any posters in your room?",
+      rule: "C'è il punto interrogativo (DOMANDA)! Nelle domande si usa sempre ANY.",
+      oralTip: "«Uso 'any' perché è una frase interrogativa.»"
+    },
+    {
+      type: "grammar",
+      cue: "➖💻 / 📱 (Es. 6 pag. 74)",
+      prompt: "Completa: 'There _____ a laptop or tablet in my room.'",
+      options: ["isn't", "aren't", "not"],
+      correct: 0,
+      speakSentence: "There isn't a laptop or tablet in my room.",
+      rule: "Il primo sostantivo è 'a laptop' (singolare), quindi la forma negativa singolare è THERE ISN'T.",
+      oralTip: "«Uso 'there isn't' perché 'a laptop' è singolare.»"
+    },
+    {
+      type: "grammar",
+      cue: "🇮🇹 ➡️ 🇬🇧 Traduzione (Es. 19 pag. 76)",
+      prompt: "Come traduci in inglese: 'C'è una vasca nel tuo bagno?'",
+      options: ["Are there a bath in your bathroom?", "Is there a bath in your bathroom?", "There is a bath in your bathroom?"],
+      correct: 1,
+      speakSentence: "Is there a bath in your bathroom?",
+      rule: "'Una vasca' (a bath) è singolare e la frase è una domanda: si mette 'Is there' all'inizio + 'in your bathroom'.",
+      oralTip: "«'Is there a bath in your bathroom?' — 'Is there' per la domanda singolare, 'bath' per vasca e 'bathroom' per bagno.»"
+    },
+
+    // VOCABULARY (12)
+    {
+      type: "vocab",
+      cue: "🧼🚰 (Nel bagno)",
+      prompt: "Come si dice 'lavandino del bagno' in inglese (Wordlist pag. 83)?",
+      options: ["sink", "washbasin", "dishwasher"],
+      correct: 1,
+      speakSentence: "Washbasin. The mirror is above the washbasin.",
+      rule: "In inglese si distinguono due parole: WASHBASIN è il lavandino del bagno, mentre SINK è il lavandino della cucina!",
+      oralTip: "«Il lavandino del bagno si chiama 'washbasin', mentre quello della cucina si chiama 'sink'.»"
+    },
+    {
+      type: "vocab",
+      cue: "🗄️👕 (Mobile con cassetti)",
+      prompt: "Qual è il nome inglese per 'cassettone / cassettiera'?",
+      options: ["wardrobe", "chest of drawers", "cupboard"],
+      correct: 1,
+      speakSentence: "Chest of drawers.",
+      rule: "CHEST OF DRAWERS significa cassettone (letteralmente 'cassa di cassetti'). 'Wardrobe' è l'armadio per appendere i vestiti, 'cupboard' è l'armadietto della cucina.",
+      oralTip: "«'Chest of drawers' è il cassettone, mentre 'wardrobe' è l'armadio.»"
+    },
+    {
+      type: "vocab",
+      cue: "🍽️🧼 (Elettrodomestico)",
+      prompt: "Come si dice 'lavastoviglie' in inglese?",
+      options: ["washing machine", "dishwasher", "vacuum cleaner"],
+      correct: 1,
+      speakSentence: "Dishwasher.",
+      rule: "DISHWASHER = lavastoviglie (da 'dish' = piatto + 'washer' = lavatore). Attenzione a non confonderla con 'washing machine' che è la lavatrice!",
+      oralTip: "«'Dishwasher' è la lavastoviglie; 'washing machine' è la lavatrice.»"
+    },
+    {
+      type: "vocab",
+      cue: "🧹🔌 (Per pulire i pavimenti)",
+      prompt: "Che cos'è il 'vacuum cleaner'?",
+      options: ["Il ferro da stiro", "L'aspirapolvere", "Il bollitore"],
+      correct: 1,
+      speakSentence: "Vacuum cleaner.",
+      rule: "VACUUM CLEANER è l'aspirapolvere. ('Iron' = ferro da stiro; 'kettle' = bollitore).",
+      oralTip: "«'Vacuum cleaner' significa aspirapolvere.»"
+    },
+    {
+      type: "vocab",
+      cue: "🏚️⬆️ (In cima alla casa, sotto il tetto)",
+      prompt: "Come si dice 'soffitta / mansarda' in inglese (Word bank pag. 83)?",
+      options: ["attic", "balcony", "garage"],
+      correct: 0,
+      speakSentence: "Attic.",
+      rule: "ATTIC indica la soffitta o mansarda, proprio sotto il tetto ('roof').",
+      oralTip: "«'Attic' significa soffitta o mansarda.»"
+    },
+    {
+      type: "vocab",
+      cue: "🎭🪟 (Tessuto ai lati della finestra)",
+      prompt: "Come si dicono le 'tende / tendine' in inglese?",
+      options: ["curtains", "cushions", "carpet"],
+      correct: 0,
+      speakSentence: "Curtains.",
+      rule: "CURTAINS sono le tende di stoffa alle finestre (mentre 'blind' è la tapparella o tenda a rullo, e 'cushions' sono i cuscini del divano).",
+      oralTip: "«'Curtains' sono le tende; 'blind' è la tapparella.»"
+    },
+    {
+      type: "vocab",
+      cue: "🧶🟫 (Copre tutto il pavimento)",
+      prompt: "Che differenza c'è tra 'carpet' e 'rug' (Word bank pag. 83)?",
+      options: [
+        "'Carpet' è la moquette (che copre tutto il pavimento), mentre 'rug' è il tappeto",
+        "'Carpet' è il tetto e 'rug' è il muro",
+        "Significano entrambi 'mensola'"
+      ],
+      correct: 0,
+      speakSentence: "Carpet and rug.",
+      rule: "CARPET indica la moquette (o un tappeto fisso molto grande), mentre RUG è il tappeto singolo che si mette ad esempio davanti al divano.",
+      oralTip: "«'Carpet' indica la moquette, mentre 'rug' è il tappeto.»"
+    },
+    {
+      type: "vocab",
+      cue: "🫖💧 (Per scaldare l'acqua del tè)",
+      prompt: "Come si dice 'bollitore' in inglese?",
+      options: ["toaster", "kettle", "cooker"],
+      correct: 1,
+      speakSentence: "Kettle.",
+      rule: "KETTLE è il bollitore elettrico o da fornello, immancabile nelle cucine inglesi!",
+      oralTip: "«'Kettle' significa bollitore.»"
+    },
+    {
+      type: "vocab",
+      cue: "🍽️👨‍👩‍👧‍👦 (Stanza dove si pranza)",
+      prompt: "Qual è il nome inglese della 'sala da pranzo'?",
+      options: ["living room", "dining room", "hall"],
+      correct: 1,
+      speakSentence: "Dining room.",
+      rule: "DINING ROOM è la sala da pranzo (da 'dine' = pranzare/cenare). 'Living room' invece è il soggiorno/salotto.",
+      oralTip: "«'Dining room' è la sala da pranzo, mentre 'living room' è il soggiorno.»"
+    },
+    {
+      type: "vocab",
+      cue: "📚🪵 (Mensola / scaffale)",
+      prompt: "Come si dice 'scaffale / mensola' in inglese?",
+      options: ["shelf", "sink", "stairs"],
+      correct: 0,
+      speakSentence: "Shelf. There are books on the shelf.",
+      rule: "SHELF significa mensola o scaffale (al plurale fa 'shelves').",
+      oralTip: "«'Shelf' significa mensola o scaffale.»"
+    },
+    {
+      type: "vocab",
+      cue: "⬇️🏠 (Piano inferiore)",
+      prompt: "Se la cucina è al piano di sotto, in inglese dici: 'The kitchen is _____.'",
+      options: ["upstairs", "downstairs", "opposite"],
+      correct: 1,
+      speakSentence: "The kitchen is downstairs.",
+      rule: "DOWNSTAIRS = al piano di sotto (giù per le scale). UPSTAIRS = al piano di sopra (su per le scale).",
+      oralTip: "«'Downstairs' significa al piano di sotto; 'upstairs' al piano di sopra.»"
+    },
+    {
+      type: "vocab",
+      cue: "💺🛋️ (Seduta singola comoda)",
+      prompt: "Come si dice 'poltrona' in inglese?",
+      options: ["armchair", "sofa", "chair"],
+      correct: 0,
+      speakSentence: "Armchair.",
+      rule: "ARMCHAIR = poltrona (letteralmente 'sedia con i braccioli'). 'Chair' è la sedia normale, 'sofa' è il divano.",
+      oralTip: "«'Armchair' significa poltrona.»"
+    }
+  ];
+
+  let quizList = [];
+  let qIndex = 0;
+  let qScore = 0;
+  let qLocked = false;
+
+  function startQuiz() {
+    const mode = document.getElementById('quiz-mode-select').value;
+    if (mode === 'all') {
+      quizList = [...quizDB];
+    } else {
+      quizList = quizDB.filter(q => q.type === mode);
+    }
+    qIndex = 0;
+    qScore = 0;
+    updateQuizHeader();
+    renderQuizCard();
+  }
+
+  function updateQuizHeader() {
+    document.getElementById('quiz-score-label').textContent = `Punteggio: ${qScore} / ${quizList.length}`;
+    const pct = quizList.length ? (qIndex / quizList.length) * 100 : 0;
+    document.getElementById('quiz-progress').style.width = `${pct}%`;
+  }
+
+  function renderQuizCard() {
+    qLocked = false;
+    const item = quizList[qIndex];
+    const letters = ['A', 'B', 'C'];
+
+    document.getElementById('quiz-container').innerHTML = `
+      <div class="question-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="background:var(--primary-light); color:var(--primary-dark); padding:5px 14px; border-radius:999px; font-weight:800; font-size:0.9rem;">
+            ${item.type === 'grammar' ? '📐 Grammatica (Pagg. 74–76)' : '🏠 Lessico (Pag. 83)'}
+          </span>
+          <span style="font-weight:800; color:var(--muted);">Domanda ${qIndex + 1} di ${quizList.length}</span>
+        </div>
+
+        <div class="q-visual-cue">${item.cue}</div>
+        <div class="q-prompt">${item.prompt}</div>
+
+        <div class="options-grid">
+          ${item.options.map((opt, idx) => `
+            <button class="opt-btn" id="qopt-${idx}" onclick="answerQuiz(${idx})">
+              <span style="width:32px; height:32px; border-radius:50%; background:white; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0;">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="quiz-feedback"></div>
+
+        <div style="margin-top:20px; display:flex; justify-content:flex-end;">
+          <button class="primary-action hidden" id="quiz-next-btn" onclick="nextQuizItem()">
+            ${qIndex < quizList.length - 1 ? 'Prossima domanda ➡️' : 'Vedi risultato finale 🏆'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function answerQuiz(chosen) {
+    if (qLocked) return;
+    qLocked = true;
+
+    const item = quizList[qIndex];
+    const ok = chosen === item.correct;
+    if (ok) qScore++;
+
+    item.options.forEach((_, idx) => {
+      const btn = document.getElementById(`qopt-${idx}`);
+      btn.disabled = true;
+      if (idx === item.correct) btn.classList.add('correct');
+      else if (idx === chosen && !ok) btn.classList.add('wrong');
+    });
+
+    speak(item.speakSentence);
+
+    document.getElementById('quiz-feedback').innerHTML = `
+      <div class="feedback-box ${ok ? 'ok' : 'ko'}">
+        <div style="font-size:1.18rem; font-weight:800; color:${ok ? 'var(--green)' : 'var(--red)'}; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span>${ok ? '✅ Ottimo! Risposta esatta!' : '💡 Guardiamo insieme la regola:'}</span>
+          <button class="audio-btn small" onclick="speak('${item.speakSentence.replace(/'/g, "\'")}')">🔊 Riascolta in inglese</button>
+        </div>
+
+        <div class="rule-card">
+          <strong>📘 Spiegazione & Regola:</strong>
+          <p style="margin-top:4px;">${item.rule}</p>
+        </div>
+
+        <div class="oral-box">
+          <strong>🗣️ Come spiegarlo all'interrogazione:</strong>
+          <p style="margin-top:4px;">${item.oralTip}</p>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('quiz-next-btn').classList.remove('hidden');
+    updateQuizHeader();
+    document.getElementById('quiz-progress').style.width = `${((qIndex + 1) / quizList.length) * 100}%`;
+  }
+
+  function nextQuizItem() {
+    qIndex++;
+    if (qIndex < quizList.length) {
+      renderQuizCard();
+    } else {
+      const pct = Math.round((qScore / quizList.length) * 100);
+      document.getElementById('quiz-container').innerHTML = `
+        <div class="question-box" style="text-align:center;">
+          <div style="font-size:3.5rem; margin-bottom:10px;">🏆</div>
+          <h2 style="color:var(--primary-dark); margin-bottom:8px;">Allenamento completato!</h2>
+          <p style="font-size:1.3rem; font-weight:800; margin-bottom:12px;">Punteggio: ${qScore} su ${quizList.length} (${pct}%)</p>
+          <p style="max-width:560px; margin:0 auto 22px; color:var(--muted);">
+            ${pct >= 80
+              ? 'Grandissimo lavoro Leo! Conosci benissimo sia le regole che il lessico della casa.'
+              : 'Ottimo allenamento! Riascolta le parole nella sezione Lessico o rivedi gli schemi di Grammatica e riprova.'}
+          </p>
+          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="primary-action" onclick="startQuiz()">🔄 Ripeti il quiz</button>
+            <button class="tab-btn" style="padding:14px 20px;" onclick="switchTab('grammar')">📐 Rivedi Grammatica</button>
+            <button class="tab-btn" style="padding:14px 20px;" onclick="switchTab('vocab')">🏠 Rivedi Lessico</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  // Init on load
+  renderPrepositions();
+  renderVocab('all');
+</script>
+</body>
+</html>

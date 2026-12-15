@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoStudio 1ª Media - Ripasso e Quiz Guidato</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3fa;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --warm: #d97706;
+      --warm-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0d9488 100%);
+      color: white;
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .badge-date {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: -22px auto 24px;
+      position: relative;
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Topic filter pills */
+    .topic-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .topic-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .topic-pill.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Study Cards */
+    .study-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+
+    .card-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .concept-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .mini-box {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcff;
+    }
+
+    .mini-box h4 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .mini-box.teal {
+      border-color: #99f6e4;
+      background: #f0fdfa;
+    }
+
+    .mini-box.teal h4 {
+      color: #0f766e;
+    }
+
+    .oral-tip {
+      background: var(--warm-light);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .oral-tip strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .diagram-wrap {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    .diagram-caption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    table.scale-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+
+    table.scale-table th, table.scale-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    table.scale-table th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Quiz Section */
+    .hidden {
+      display: none !important;
+    }
+
+    .quiz-controls {
+      background: var(--surface);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-controls select {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      background: white;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-tag {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-counter {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: white;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    /* Guided Learning Feedback Box */
+    .feedback-panel {
+      margin-top: 22px;
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-panel.is-correct {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .feedback-panel.is-wrong {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .feedback-status {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-panel.is-correct .feedback-status {
+      color: #15803d;
+    }
+
+    .feedback-panel.is-wrong .feedback-status {
+      color: #b91c1c;
+    }
+
+    .study-block {
+      background: white;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .study-block h4 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .oral-phrase {
+      background: #fffbeb;
+      border-left: 4px solid var(--warm);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 12px;
+      font-style: italic;
+      color: #78350f;
+    }
+
+    .oral-phrase strong {
+      font-style: normal;
+      display: block;
+      font-size: 0.88rem;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .deep-dive-toggle {
+      margin-top: 12px;
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .deep-dive-toggle:hover {
+      background: var(--primary-light);
+    }
+
+    .deep-dive-content {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: #eff6ff;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #1e3a8a;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    /* Summary Screen */
+    .summary-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      border: 4px solid var(--primary);
+    }
+
+    .score-circle span.big {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .topic-breakdown {
+      text-align: left;
+      margin: 22px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.5rem; }
+      .card, .question-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge-date">Interrogazione di Geografia • 1ª Media (Prof.ssa Marcheschi)</div>
+  <h1>🌍 GeoStudio: Ripasso e Quiz Guidato</h1>
+  <p>Un percorso interattivo per studiare, capire i collegamenti e prepararsi a rispondere con sicurezza all'interrogazione orale.</p>
+</header>
+
+<div class="container">
+  <div class="mode-switch">
+    <button class="mode-btn active" id="btn-mode-study" onclick="switchMode('study')">
+      📖 1. Schede di Studio & Schemi
+    </button>
+    <button class="mode-btn" id="btn-mode-quiz" onclick="switchMode('quiz')">
+      🧠 2. Quiz di Studio Guidato (24 Domande)
+    </button>
+  </div>
+
+  <!-- ==================== MODALITÀ STUDIO ==================== -->
+  <section id="study-section">
+    <div class="topic-nav" id="study-nav">
+      <button class="topic-pill active" onclick="filterStudy('all', this)">Tutti i 6 argomenti</button>
+      <button class="topic-pill" onclick="filterStudy('1', this)">1. Cos'è la Geografia</button>
+      <button class="topic-pill" onclick="filterStudy('2', this)">2. Territorio, Ambiente, Paesaggio</button>
+      <button class="topic-pill" onclick="filterStudy('3', this)">3. L'Orientamento</button>
+      <button class="topic-pill" onclick="filterStudy('4', this)">4. Reticolo e Coordinate</button>
+      <button class="topic-pill" onclick="filterStudy('5', this)">5. Le Carte Geografiche</button>
+      <button class="topic-pill" onclick="filterStudy('6', this)">6. I Grafici</button>
+    </div>
+
+    <div class="study-grid">
+      <!-- ARGOMENTO 1 -->
+      <article class="card study-card" data-topic="1">
+        <div class="card-header">
+          <div class="card-num">1</div>
+          <h2 class="card-title">Definizione di Geografia: Fisica e Umana</h2>
+        </div>
+        <div class="concept-box">
+          <strong>Che cos'è la geografia?</strong> La parola deriva dal greco <em>ghé</em> (Terra) + <em>graphía</em> (descrizione/scrittura). Oggi non si limita a elencare monti e capitali, ma è la <strong>scienza che studia e spiega il rapporto tra gli esseri umani e l'ambiente terrestre</strong> nel corso del tempo.
+        </div>
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>🏔️ Geografia Fisica</h4>
+            <p>Studia gli elementi <strong>naturali</strong> della Terra, cioè tutto ciò che esiste indipendentemente dall'uomo: montagne, pianure, fiumi, laghi, mari, climi, flora e fauna.</p>
+          </div>
+          <div class="mini-box teal">
+            <h4>🏙️ Geografia Umana (o Antropica)</h4>
+            <p>Studia la presenza e le attività dell'<strong>uomo</strong> sul pianeta: popolazione, città, lingue, religioni, economie, agricoltura, industrie, vie di comunicazione e confini politici.</p>
+          </div>
+        </div>
+        <div class="oral-tip">
+          <strong>🗣️ Come dirlo bene all'interrogazione:</strong>
+          «La geografia non è solo la descrizione della Terra, ma lo studio delle relazioni tra l'ambiente naturale e le comunità umane. Si divide in geografia fisica, che osserva gli elementi naturali come rilievi e climi, e geografia umana, che analizza come l'uomo vive, abita e trasforma lo spazio.»
+        </div>
+      </article>
+
+      <!-- ARGOMENTO 2 -->
+      <article class="card study-card" data-topic="2">
+        <div class="card-header">
+          <div class="card-num">2</div>
+          <h2 class="card-title">Territorio, Ambiente e Paesaggio</h2>
+        </div>
+        <p style="margin-bottom:12px;">Nel linguaggio comune sembrano sinonimi, ma in geografia hanno tre significati precisi e collegati tra loro:</p>
+        <div class="diagram-wrap">
+          <svg width="680" height="145" viewBox="0 0 680 145" style="max-width:100%; height:auto;">
+            <rect x="10" y="15" width="195" height="115" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+            <text x="107" y="42" text-anchor="middle" font-weight="bold" fill="#14532d" font-size="15">1. AMBIENTE</text>
+            <text x="107" y="66" text-anchor="middle" fill="#1e293b" font-size="12">L'insieme delle condizioni</text>
+            <text x="107" y="84" text-anchor="middle" fill="#1e293b" font-size="12">naturali (clima, suolo,</text>
+            <text x="107" y="102" text-anchor="middle" fill="#1e293b" font-size="12">acqua, esseri viventi).</text>
+
+            <path d="M212 72 L238 72" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="225" y="62" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="bold">+ Uomo</text>
+
+            <rect x="242" y="15" width="195" height="115" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="339" y="42" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="15">2. TERRITORIO</text>
+            <text x="339" y="66" text-anchor="middle" fill="#1e293b" font-size="12">Lo spazio organizzato,</text>
+            <text x="339" y="84" text-anchor="middle" fill="#1e293b" font-size="12">trasformato e governato</text>
+            <text x="339" y="102" text-anchor="middle" fill="#1e293b" font-size="12">dalla società umana.</text>
+
+            <path d="M444 72 L470 72" stroke="#0d9488" stroke-width="3"/>
+            <text x="457" y="62" text-anchor="middle" font-size="11" fill="#0d9488" font-weight="bold">Sguardo</text>
+
+            <rect x="475" y="15" width="195" height="115" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="572" y="42" text-anchor="middle" font-weight="bold" fill="#78350f" font-size="15">3. PAESAGGIO</text>
+            <text x="572" y="66" text-anchor="middle" fill="#1e293b" font-size="12">L'aspetto visibile di un</text>
+            <text x="572" y="84" text-anchor="middle" fill="#1e293b" font-size="12">territorio così come lo</text>
+            <text x="572" y="102" text-anchor="middle" fill="#1e293b" font-size="12">percepiamo con i sensi.</text>
+          </svg>
+        </div>
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>🌿 Ambiente</h4>
+            <p>È il sistema naturale in cui vivono gli organismi (es. ambiente marino, alpino). Include fattori fisici e biologici.</p>
+          </div>
+          <div class="mini-box">
+            <h4>🏗️ Territorio</h4>
+            <p>È una porzione di superficie terrestre <strong>appropriata, organizzata e amministrata</strong> dall'uomo (con strade, campi coltivati, città, confini).</p>
+          </div>
+          <div class="mini-box teal">
+            <h4>👁️ Paesaggio</h4>
+            <p>È il <strong>volto visibile</strong> del territorio: il risultato dell'incontro tra natura e storia umana. Può essere prevalentemente <em>naturale</em> o <em>antropizzato</em> (modificato dall'uomo).</p>
+          </div>
+        </div>
+        <div class="oral-tip">
+          <strong>🗣️ Come dirlo bene all'interrogazione:</strong>
+          «L'ambiente riguarda soprattutto gli elementi naturali e le condizioni di vita; il territorio è lo spazio che l'uomo organizza e modifica per i propri bisogni; il paesaggio è ciò che vediamo con i nostri occhi osservando quel territorio.»
+        </div>
+      </article>
+
+      <!-- ARGOMENTO 3 -->
+      <article class="card study-card" data-topic="3">
+        <div class="card-header">
+          <div class="card-num">3</div>
+          <h2 class="card-title">L'Orientamento</h2>
+        </div>
+        <div class="concept-box">
+          <strong>Che cosa significa orientarsi?</strong> Deriva da <em>Oriente</em> (il punto in cui sorge il Sole). Orientarsi significa <strong>saper determinare la propria posizione</strong> nello spazio e individuare la direzione da seguire usando dei punti di riferimento fissi.
+        </div>
+        <div class="two-col">
+          <div class="diagram-wrap" style="margin:0;">
+            <svg width="230" height="210" viewBox="0 0 230 210">
+              <circle cx="115" cy="105" r="78" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <line x1="115" y1="20" x2="115" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="30" y1="105" x2="200" y2="105" stroke="#94a3b8" stroke-width="1.5"/>
+              <line x1="58" y1="48" x2="172" y2="162" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4"/>
+              <line x1="172" y1="48" x2="58" y2="162" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4"/>
+              <polygon points="115,24 107,105 123,105" fill="#dc2626"/>
+              <polygon points="115,186 107,105 123,105" fill="#1e3a8a"/>
+              <text x="115" y="15" text-anchor="middle" font-weight="bold" fill="#dc2626" font-size="14">NORD (Tramontana)</text>
+              <text x="115" y="204" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="14">SUD (Mezzogiorno)</text>
+              <text x="205" y="109" text-anchor="start" font-weight="bold" fill="#0f766e" font-size="13">EST</text>
+              <text x="25" y="109" text-anchor="end" font-weight="bold" fill="#0f766e" font-size="13">OVEST</text>
+              <text x="175" y="44" font-size="11" fill="#475569" font-weight="bold">NE</text>
+              <text x="175" y="174" font-size="11" fill="#475569" font-weight="bold">SE</text>
+              <text x="42" y="174" font-size="11" fill="#475569" font-weight="bold">SO</text>
+              <text x="42" y="44" font-size="11" fill="#475569" font-weight="bold">NO</text>
+            </svg>
+            <div class="diagram-caption">La Rosa dei Venti: punti cardinali e intermedi</div>
+          </div>
+          <div class="mini-box">
+            <h4>🧭 I 4 metodi principali per orientarsi</h4>
+            <ul style="padding-left:18px; display:grid; gap:8px;">
+              <li><strong>Con il Sole (di giorno):</strong> sorge a <strong>Est</strong> (Levante), a mezzogiorno è a <strong>Sud</strong> (nel nostro emisfero), tramonta a <strong>Ovest</strong> (Ponente).</li>
+              <li><strong>Con le stelle (di notte):</strong> nell'emisfero boreale si cerca la <strong>Stella Polare</strong> (in cima al timone del Piccolo Carro), che indica sempre il <strong>Nord</strong>.</li>
+              <li><strong>Con la bussola:</strong> ha un ago magnetico che si allinea al campo magnetico terrestre indicando sempre il <strong>Nord magnetico</strong>.</li>
+              <li><strong>Con il GPS:</strong> sistema satellitare moderno che calcola la posizione esatta tramite segnali inviati da satelliti in orbita.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="oral-tip">
+          <strong>🗣️ Trucco per non confondersi:</strong>
+          Ricorda i sinonimi storici dei punti cardinali: <strong>Est = Oriente / Levante</strong> (dove il Sole si leva), <strong>Ovest = Occidente / Ponente</strong> (dove il Sole si pone), <strong>Nord = Settentrione</strong>, <strong>Sud = Meridione</strong>.
+        </div>
+      </article>
+
+      <!-- ARGOMENTO 4 -->
+      <article class="card study-card" data-topic="4">
+        <div class="card-header">
+          <div class="card-num">4</div>
+          <h2 class="card-title">Il Reticolo Geografico e le Coordinate Geografiche</h2>
+        </div>
+        <div class="concept-box">
+          Per trovare con precisione qualsiasi punto sulla Terra, i geografi hanno immaginato una rete di linee chiamate <strong>paralleli</strong> e <strong>meridiani</strong>: insieme formano il <strong>reticolo geografico</strong>.
+        </div>
+        <div class="diagram-wrap">
+          <svg width="640" height="190" viewBox="0 0 640 190" style="max-width:100%; height:auto;">
+            <!-- Paralleli -->
+            <circle cx="150" cy="95" r="75" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="75" y1="95" x2="225" y2="95" stroke="#dc2626" stroke-width="3"/>
+            <line x1="83" y1="65" x2="217" y2="65" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4"/>
+            <line x1="102" y1="38" x2="198" y2="38" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4"/>
+            <line x1="83" y1="125" x2="217" y2="125" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4"/>
+            <line x1="102" y1="152" x2="198" y2="152" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="150" y="90" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">EQUATORE (0°)</text>
+            <text x="150" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">PARALLELI → Latitudine (N/S)</text>
+
+            <!-- Meridiani -->
+            <circle cx="470" cy="95" r="75" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+            <line x1="470" y1="20" x2="470" y2="170" stroke="#dc2626" stroke-width="3"/>
+            <path d="M470 20 Q435 95 470 170" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4"/>
+            <path d="M470 20 Q505 95 470 170" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4"/>
+            <path d="M470 20 Q405 95 470 170" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4"/>
+            <path d="M470 20 Q535 95 470 170" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4"/>
+            <text x="470" y="14" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">Greenwich (0°)</text>
+            <text x="470" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">MERIDIANI → Longitudine (E/O)</text>
+          </svg>
+        </div>
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>↔️ Paralleli e Latitudine</h4>
+            <p><strong>Paralleli:</strong> circonferenze orizzontali parallele all'<strong>Equatore</strong> (0°), che divide la Terra in emisfero Boreale (Nord) e Australe (Sud). Sono 180 (90 a Nord, 90 a Sud) e diventano più piccoli andando verso i Poli.</p>
+            <p style="margin-top:6px;"><strong>Latitudine:</strong> è la distanza angolare (in gradi, da 0° a 90°) di un punto dall'<strong>Equatore</strong>. Può essere <strong>Nord</strong> o <strong>Sud</strong>.</p>
+          </div>
+          <div class="mini-box teal">
+            <h4>↕️ Meridiani e Longitudine</h4>
+            <p><strong>Meridiani:</strong> semicirconferenze verticali che uniscono Polo Nord e Polo Sud (tutti uguali tra loro). Il meridiano fondamentale (0°) passa per <strong>Greenwich</strong> (Londra). Sono 360.</p>
+            <p style="margin-top:6px;"><strong>Longitudine:</strong> è la distanza angolare (in gradi, da 0° a 180°) di un punto dal <strong>Meridiano di Greenwich</strong>. Può essere <strong>Est</strong> o <strong>Ovest</strong>.</p>
+          </div>
+        </div>
+        <div class="oral-tip">
+          <strong>🗣️ Errore da evitare assolutamente:</strong>
+          Non dire mai che la latitudine si misura "in chilometri"! Le coordinate geografiche (latitudine e longitudine) si misurano in <strong>gradi (°), primi (') e secondi ('')</strong> perché sono angoli calcolati dal centro della Terra.
+        </div>
+      </article>
+
+      <!-- ARGOMENTO 5 -->
+      <article class="card study-card" data-topic="5">
+        <div class="card-header">
+          <div class="card-num">5</div>
+          <h2 class="card-title">Le Carte Geografiche: Caratteristiche e Tipi</h2>
+        </div>
+        <div class="concept-box">
+          <strong>Definizione:</strong> La carta geografica è una rappresentazione della superficie terrestre (o di una sua parte) che ha <strong>3 caratteristiche fondamentali</strong>: è <strong>ridotta</strong> (in scala), <strong>approssimata</strong> (non si può schiacciare una sfera su un foglio piano senza deformazioni) e <strong>simbolica</strong> (usa colori e simboli spiegati nella <em>legenda</em>).
+        </div>
+
+        <h3 style="font-size:1.05rem; color:var(--primary-dark); margin: 14px 0 8px;">A) Classificazione in base alla SCALA di riduzione</h3>
+        <table class="scale-table">
+          <thead>
+            <tr>
+              <th>Tipo di carta</th>
+              <th>Scala indicativa</th>
+              <th>Cosa rappresenta</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Piante e Mappe</strong><br><em>(grandissima scala)</em></td>
+              <td>Fino a 1 : 10.000</td>
+              <td>Città, quartieri (piante) o terreni agricoli e catastali (mappe). Moltissimi dettagli.</td>
+            </tr>
+            <tr>
+              <td><strong>Carte Topografiche</strong><br><em>(grande scala)</em></td>
+              <td>Da 1 : 10.000 a 1 : 150.000</td>
+              <td>Porzioni limitate di territorio (es. un comune, una valle) con strade, sentieri e case.</td>
+            </tr>
+            <tr>
+              <td><strong>Carte Corografiche</strong><br><em>(media scala)</em></td>
+              <td>Da 1 : 150.000 a 1 : 1.000.000</td>
+              <td>Una regione o una provincia (es. la Toscana o la Lombardia).</td>
+            </tr>
+            <tr>
+              <td><strong>Carte Geografiche</strong><br><em>(piccola scala)</em></td>
+              <td>Oltre 1 : 1.000.000</td>
+              <td>Interi Stati, continenti o tutto il mondo (planisferi). Pochi dettagli, grandi superfici.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-size:1.05rem; color:var(--primary-dark); margin: 16px 0 8px;">B) Classificazione in base al CONTENUTO</h3>
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>⛰️ Carte Fisiche</h4>
+            <p>Mostrano gli aspetti naturali: rilievi (marrone), pianure (verde), mari e fiumi (azzurro). L'altitudine si indica con le tinte altimetriche.</p>
+          </div>
+          <div class="mini-box">
+            <h4>🏛️ Carte Politiche</h4>
+            <p>Mostrano confini di Stati e regioni, capitali, città principali e vie di comunicazione (usano colori diversi per distinguere gli Stati).</p>
+          </div>
+          <div class="mini-box teal">
+            <h4>📊 Carte Tematiche</h4>
+            <p>Approfondiscono un solo fenomeno specifico: ad esempio la densità di popolazione, i climi, le lingue parlate o le produzioni agricole.</p>
+          </div>
+        </div>
+        <div class="oral-tip">
+          <strong>🗣️ Il trucco della scala (domanda classica!):</strong>
+          Più il numero dopo i due punti è <strong>piccolo</strong> (es. 1:5.000), più la scala è <strong>grande</strong> (vedi grande, cioè molto dettagliato!). Più il numero è <strong>grande</strong> (es. 1:10.000.000), più la scala è <strong>piccola</strong> (vedi piccolo e lontano, come un intero continente).
+        </div>
+      </article>
+
+      <!-- ARGOMENTO 6 -->
+      <article class="card study-card" data-topic="6">
+        <div class="card-header">
+          <div class="card-num">6</div>
+          <h2 class="card-title">I Grafici in Geografia</h2>
+        </div>
+        <div class="concept-box">
+          I geografi usano i <strong>grafici</strong> per trasformare numeri e dati statistici in immagini chiare, facili da confrontare a colpo d'occhio.
+        </div>
+        <div class="diagram-wrap">
+          <svg width="680" height="155" viewBox="0 0 680 155" style="max-width:100%; height:auto;">
+            <!-- Istogramma -->
+            <rect x="10" y="10" width="155" height="135" rx="10" fill="white" stroke="#cbd5e1"/>
+            <rect x="35" y="75" width="22" height="45" fill="#1d4ed8"/>
+            <rect x="68" y="45" width="22" height="75" fill="#0d9488"/>
+            <rect x="101" y="60" width="22" height="60" fill="#d97706"/>
+            <line x1="25" y1="120" x2="145" y2="120" stroke="#475569" stroke-width="2"/>
+            <text x="87" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Istogramma</text>
+
+            <!-- Areogramma -->
+            <rect x="178" y="10" width="155" height="135" rx="10" fill="white" stroke="#cbd5e1"/>
+            <circle cx="255" cy="68" r="42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <path d="M255 68 L255 26 A42 42 0 0 1 294 84 Z" fill="#1d4ed8"/>
+            <path d="M255 68 L294 84 A42 42 0 0 1 225 98 Z" fill="#0d9488"/>
+            <text x="255" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Areogramma (Torta)</text>
+
+            <!-- Cartesiano -->
+            <rect x="346" y="10" width="155" height="135" rx="10" fill="white" stroke="#cbd5e1"/>
+            <line x1="368" y1="28" x2="368" y2="118" stroke="#475569" stroke-width="2"/>
+            <line x1="368" y1="118" x2="485" y2="118" stroke="#475569" stroke-width="2"/>
+            <polyline points="375,105 405,82 435,90 465,45 480,35" fill="none" stroke="#dc2626" stroke-width="3"/>
+            <circle cx="405" cy="82" r="3.5" fill="#dc2626"/>
+            <circle cx="435" cy="90" r="3.5" fill="#dc2626"/>
+            <circle cx="465" cy="45" r="3.5" fill="#dc2626"/>
+            <text x="423" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Diagramma Cartesiano</text>
+
+            <!-- Ideogramma -->
+            <rect x="514" y="10" width="155" height="135" rx="10" fill="white" stroke="#cbd5e1"/>
+            <text x="591" y="55" text-anchor="middle" font-size="22">🌲🌲🌲</text>
+            <text x="591" y="88" text-anchor="middle" font-size="22">🌲🌲</text>
+            <text x="591" y="112" text-anchor="middle" font-size="10" fill="#64748b">1 🌲 = 1000 ettari</text>
+            <text x="591" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Ideogramma</text>
+          </svg>
+        </div>
+        <div class="two-col">
+          <div class="mini-box">
+            <h4>📊 Istogramma (a colonne o barre)</h4>
+            <p>Usa rettangoli di diversa altezza o lunghezza per <strong>confrontare quantità</strong> diverse (es. la lunghezza dei fiumi italiani o la popolazione di diverse città).</p>
+          </div>
+          <div class="mini-box">
+            <h4>🥧 Areogramma (grafico a torta)</h4>
+            <p>Divide un cerchio in spicchi proporzionali. Serve a mostrare le <strong>percentuali di un intero</strong> (100%), es. la ripartizione del territorio italiano tra montagna (35%), collina (42%) e pianura (23%).</p>
+          </div>
+          <div class="mini-box teal">
+            <h4>📈 Diagramma Cartesiano</h4>
+            <p>Usa una linea su due assi (orizzontale e verticale) per mostrare l'<strong>andamento di un fenomeno nel tempo</strong> (es. come cresce la popolazione dal 1900 a oggi, o l'andamento delle temperature nei 12 mesi).</p>
+          </div>
+          <div class="mini-box teal">
+            <h4>🌲 Ideogramma</h4>
+            <p>Usa <strong>disegni o simboli stilizzati</strong> che richiamano l'oggetto studiato (es. un omino per gli abitanti, una spiga per il grano), ognuno con un valore fisso indicato nella legenda.</p>
+          </div>
+        </div>
+        <div class="oral-tip">
+          <strong>🗣️ Come dirlo bene all'interrogazione:</strong>
+          Se la prof chiede <em>«Quale grafico useresti per mostrare come cambia la temperatura durante l'anno?»</em> rispondi: <strong>«Il diagramma cartesiano, perché mostra l'evoluzione di un dato nel tempo»</strong>. Se chiede le percentuali di un totale, rispondi: <strong>«L'areogramma»</strong>.
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== MODALITÀ QUIZ GUIDATO ==================== -->
+  <section id="quiz-section" class="hidden">
+    <div class="quiz-controls">
+      <div>
+        <label for="quiz-topic-select" style="font-weight:700; margin-right:8px;">Argomento del quiz:</label>
+        <select id="quiz-topic-select" onchange="initQuiz()">
+          <option value="all">Tutti gli argomenti (Simulazione Completa - 24 domande)</option>
+          <option value="1">1. Definizione di geografia, fisica e umana (4 domande)</option>
+          <option value="2">2. Territorio, ambiente e paesaggio (4 domande)</option>
+          <option value="3">3. L'orientamento (4 domande)</option>
+          <option value="4">4. Reticolo geografico e coordinate (4 domande)</option>
+          <option value="5">5. Carte geografiche, scale e tipi (4 domande)</option>
+          <option value="6">6. I grafici (4 domande)</option>
+        </select>
+      </div>
+      <div style="font-weight:700; color:var(--primary-dark);" id="score-badge">
+        Punteggio: 0 / 0
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="quiz-area"></div>
+    <div id="summary-area" class="hidden"></div>
+  </section>
+</div>
+
+<script>
+  const topicNames = {
+    "1": "1. Definizione di Geografia: Fisica e Umana",
+    "2": "2. Territorio, Ambiente e Paesaggio",
+    "3": "3. L'Orientamento",
+    "4": "4. Reticolo Geografico e Coordinate",
+    "5": "5. Le Carte Geografiche",
+    "6": "6. I Grafici"
+  };
+
+  const questionsDB = [
+    // ARGOMENTO 1
+    {
+      topic: "1",
+      question: "Qual è oggi lo scopo principale della geografia come scienza?",
+      options: [
+        "Imparare a memoria tutti i nomi di fiumi, monti e capitali del mondo",
+        "Studiare e spiegare il rapporto tra gli esseri umani e l'ambiente terrestre",
+        "Disegnare esclusivamente mappe stradali per i navigatori",
+        "Studiare soltanto la storia delle antiche civiltà"
+      ],
+      correct: 1,
+      explanation: "La geografia moderna non è un semplice elenco di nomi: è una scienza che osserva lo spazio terrestre e analizza come l'ambiente influenza l'uomo e come l'uomo trasforma l'ambiente.",
+      oralModel: "«Oggi la geografia è la scienza che studia le relazioni tra l'ambiente naturale e le attività umane sulla Terra, spiegando perché un territorio si presenta in un certo modo.»",
+      deepDive: "La parola 'geografia' viene dal greco antico: 'ghé' (Terra) e 'graphía' (descrizione). Nell'antichità serviva soprattutto a descrivere le terre conosciute; oggi serve a capire problemi attuali come i cambiamenti climatici, le migrazioni e l'urbanizzazione."
+    },
+    {
+      topic: "1",
+      question: "Quale di questi fenomeni viene studiato dalla GEOGRAFIA FISICA?",
+      options: [
+        "La distribuzione delle lingue parlate in Europa",
+        "La crescita delle grandi metropoli",
+        "La formazione delle catene montuose e l'andamento dei climi",
+        "Le vie commerciali e i porti industriali"
+      ],
+      correct: 2,
+      explanation: "La geografia fisica si occupa di tutti gli elementi naturali della Terra (rilievi, acque, climi, vegetazione), cioè ciò che esiste in natura indipendentemente dall'intervento umano.",
+      oralModel: "«La geografia fisica studia gli aspetti naturali della superficie terrestre, come le montagne, i fiumi, i mari, i climi e gli ambienti naturali.»",
+      deepDive: "Attenzione a non confondere: anche se l'uomo può influire sul clima, lo studio del clima, delle rocce, dei fiumi e dei vulcani rientra nella geografia fisica (che collabora con scienze come la geologia e la meteorologia)."
+    },
+    {
+      topic: "1",
+      question: "Quando un geografo analizza l'agricoltura, le industrie, le città e la popolazione di uno Stato, quale branca della geografia sta praticando?",
+      options: [
+        "La geografia astronomica",
+        "La geografia umana (o antropica)",
+        "La geografia fisica",
+        "La cartografia nautica"
+      ],
+      correct: 1,
+      explanation: "Tutto ciò che riguarda la presenza, la distribuzione e il lavoro dell'uomo sulla Terra appartiene alla geografia umana (detta anche antropica, dal greco 'ánthropos' = uomo).",
+      oralModel: "«Quando si studiano la popolazione, le città, le economie e le culture, siamo nel campo della geografia umana, che osserva come le società organizzano lo spazio.»",
+      deepDive: "All'interno della geografia umana esistono sotto-settori come la geografia politica (Stati e confini), la geografia economica (lavoro, risorse, commerci) e la geografia urbana (le città)."
+    },
+    {
+      topic: "1",
+      question: "Perché geografia fisica e geografia umana devono sempre collaborare?",
+      options: [
+        "Perché l'uomo sceglie dove vivere e come lavorare anche in base alle caratteristiche naturali (clima, acqua, pianure)",
+        "Perché in realtà significano esattamente la stessa cosa",
+        "Perché la geografia fisica studia solo il passato e quella umana solo il futuro",
+        "Perché senza la geografia fisica non esisterebbero i confini politici"
+      ],
+      correct: 0,
+      explanation: "Natura e uomo si influenzano a vicenda: per esempio, le grandi città sorgono spesso vicino a fiumi, coste o pianure fertili (elementi fisici), e a loro volta modificano l'ambiente.",
+      oralModel: "«Geografia fisica e umana sono collegate perché gli elementi naturali influenzano le scelte dell'uomo, e l'uomo a sua volta trasforma l'ambiente naturale.»",
+      deepDive: "Pensa alla Pianura Padana: la presenza di acqua e terreno pianeggiante (geografia fisica) ha favorito lo sviluppo di agricoltura, industrie e grandi città (geografia umana)."
+    },
+
+    // ARGOMENTO 2
+    {
+      topic: "2",
+      question: "In geografia, che cosa si intende con il termine TERRITORIO?",
+      options: [
+        "Una fotografia panoramica scattata dall'alto",
+        "Uno spazio naturale completamente intatto dove l'uomo non è mai entrato",
+        "Una porzione di spazio terrestre organizzata, trasformata e governata da una società umana",
+        "L'insieme dell'aria e dell'acqua di un pianeta"
+      ],
+      correct: 2,
+      explanation: "Il territorio non è semplice natura: è uno spazio su cui una comunità umana vive, lavora, costruisce strade e città, e stabilisce regole o confini.",
+      oralModel: "«Il territorio è lo spazio organizzato e trasformato dall'uomo per soddisfare i propri bisogni, come abitare, coltivare, spostarsi e governare.»",
+      deepDive: "Quando una comunità costruisce un ponte, traccia una strada o delimita un comune, sta trasformando uno spazio naturale in un territorio."
+    },
+    {
+      topic: "2",
+      question: "Qual è la differenza principale tra AMBIENTE e PAESAGGIO?",
+      options: [
+        "L'ambiente riguarda le condizioni naturali in cui vivono gli organismi; il paesaggio è l'aspetto visibile di un territorio",
+        "L'ambiente esiste solo in montagna, il paesaggio solo al mare",
+        "Il paesaggio è fatto solo di animali, l'ambiente solo di palazzi",
+        "Non c'è alcuna differenza: in geografia sono sinonimi perfetti"
+      ],
+      correct: 0,
+      explanation: "L'ambiente è l'insieme degli elementi naturali (clima, suolo, acqua, flora, fauna) che permettono la vita; il paesaggio è ciò che l'occhio umano vede e percepisce osservando un luogo.",
+      oralModel: "«L'ambiente è l'insieme delle condizioni naturali di un luogo, mentre il paesaggio è il volto visibile di un territorio, frutto dell'unione tra natura e storia dell'uomo.»",
+      deepDive: "Esempio pratico: l'ambiente alpino comprende rocce, basse temperature, abeti e stambecchi; il paesaggio alpino che vediamo comprende anche i rifugi, i sentieri, i pascoli e i paesini di montagna."
+    },
+    {
+      topic: "2",
+      question: "Un campo coltivato a terrazze su una collina toscana è un esempio di:",
+      options: [
+        "Paesaggio completamente naturale, perché ci sono piante",
+        "Paesaggio antropizzato (o culturale), perché modellato dal lavoro dell'uomo nel tempo",
+        "Ambiente desertico",
+        "Fenomeno esclusivamente meteorologico"
+      ],
+      correct: 1,
+      explanation: "Anche se ci sono alberi e terra, le terrazze, i filari di viti e i casolari sono stati creati dall'uomo: è un tipico paesaggio antropizzato (trasformato dall'attività umana).",
+      oralModel: "«È un paesaggio antropizzato: anche se gli elementi sono vegetali, la loro disposizione ordinata è il risultato del lavoro storico dell'uomo sull'ambiente.»",
+      deepDive: "Oggi sulla Terra quasi tutti i paesaggi sono almeno in parte antropizzati; i paesaggi puramente naturali restano solo nelle aree più estreme (alta montagna, deserti profondi, foreste vergini, poli)."
+    },
+    {
+      topic: "2",
+      question: "Perché si dice che il paesaggio è 'dinamico', cioè cambia nel tempo?",
+      options: [
+        "Perché la Terra gira velocemente intorno al Sole",
+        "Perché si trasforma sia per cause naturali (erosione, terremoti) sia per l'intervento continuo dell'uomo",
+        "Perché cambia colore solo quando piove",
+        "Perché le carte geografiche vengono ristampate ogni anno"
+      ],
+      correct: 1,
+      explanation: "Il paesaggio non è mai fermo: la natura lo modella lentamente (fiumi che scavano valli) o bruscamente (eruzioni), e l'uomo lo modifica costruendo città, strade o parchi.",
+      oralModel: "«Il paesaggio è in continua evoluzione perché subisce sia le trasformazioni della natura sia i cambiamenti portati dalle diverse epoche storiche dell'uomo.»",
+      deepDive: "Osservare un paesaggio è come leggere un libro di storia: spesso convivono castelli medievali, campi coltivati nell'Ottocento e autostrade moderne."
+    },
+
+    // ARGOMENTO 3
+    {
+      topic: "3",
+      question: "Da dove deriva la parola 'orientarsi' e che cosa significa?",
+      options: [
+        "Deriva da 'orologio' e significa calcolare l'ora esatta",
+        "Deriva da 'Oriente' (Est, dove sorge il Sole) e significa trovare la propria posizione e direzione nello spazio",
+        "Deriva da 'orizzonte' e significa guardare il mare",
+        "Deriva dal latino 'oro' e significa cercare tesori"
+      ],
+      correct: 1,
+      explanation: "Nell'antichità il punto di riferimento principale per chi viaggiava era il punto in cui sorgeva il Sole, chiamato Oriente (Est). Da lì nasce il verbo 'orientarsi'.",
+      oralModel: "«Orientarsi significa determinare dove ci si trova e quale direzione prendere rispetto ai punti cardinali. La parola viene da Oriente, cioè l'Est, dove sorge il Sole.»",
+      deepDive: "Sulle antiche carte medievali spesso in alto non c'era il Nord, ma proprio l'Est (l'Oriente)!"
+    },
+    {
+      topic: "3",
+      question: "Se ti trovi in Italia a mezzogiorno (ora solare) e guardi verso il Sole, quale punto cardinale hai davanti a te?",
+      options: [
+        "Il Nord",
+        "Il Sud",
+        "L'Est",
+        "L'Ovest"
+      ],
+      correct: 1,
+      explanation: "Nel nostro emisfero (boreale), a mezzogiorno il Sole raggiunge il punto più alto del cielo esattamente in direzione Sud (chiamato anche Mezzogiorno!).",
+      oralModel: "«In Italia a mezzogiorno il Sole si trova a Sud: quindi se ho il Sole davanti a me sto guardando verso Sud, dietro ho il Nord, a sinistra l'Est e a destra l'Ovest.»",
+      deepDive: "Proprio per questo motivo il Sud in italiano si chiama anche 'Mezzogiorno', mentre il Nord si chiama 'Mezzanotte' o 'Settentrione'."
+    },
+    {
+      topic: "3",
+      question: "Come si può trovare il Nord di notte senza strumenti tecnologici, se il cielo è sereno?",
+      options: [
+        "Cercando la Luna piena",
+        "Individuando la Stella Polare, che si trova nella costellazione dell'Orsa Minore (Piccolo Carro)",
+        "Guardando dove soffia il vento più freddo",
+        "Cercando la stella più luminosa in assoluto (Sirio)"
+      ],
+      correct: 1,
+      explanation: "La Stella Polare è allineata quasi perfettamente con l'asse di rotazione terrestre al Polo Nord: mentre le altre stelle sembrano ruotare, lei resta fissa a indicare il Nord.",
+      oralModel: "«Di notte nell'emisfero boreale si individua la Stella Polare, alla fine del timone del Piccolo Carro: essa resta sempre ferma in cielo e indica il Nord.»",
+      deepDive: "Per trovarla facilmente si parte dal Grande Carro (Orsa Maggiore), si prendono le due stelle posteriori del carro e si prolunga la loro distanza di circa 5 volte verso l'alto."
+    },
+    {
+      topic: "3",
+      question: "Quale strumento tradizionale utilizza un ago magnetico libero di ruotare per indicare sempre il Nord?",
+      options: [
+        "Il barometro",
+        "La bussola",
+        "L'altimetro",
+        "Il sestante"
+      ],
+      correct: 1,
+      explanation: "La bussola sfrutta il campo magnetico della Terra: il suo ago calamitato si orienta sempre lungo l'asse Nord-Sud, permettendo di orientarsi anche con il cielo nuvoloso.",
+      oralModel: "«La bussola funziona grazie a un ago magnetico che viene attratto dal polo magnetico terrestre, indicando sempre il Nord anche quando non si vedono il Sole o le stelle.»",
+      deepDive: "Oggi accanto alla bussola usiamo il GPS (Global Positioning System), che non usa il magnetismo ma riceve segnali radio da una rete di satelliti artificiali in orbita intorno alla Terra."
+    },
+
+    // ARGOMENTO 4
+    {
+      topic: "4",
+      question: "Che cos'è il reticolo geografico?",
+      options: [
+        "La griglia di strade principali di una grande città",
+        "L'insieme immaginario di paralleli e meridiani che avvolge la Terra per localizzare qualsiasi punto",
+        "Una rete da pesca usata nei mari del Nord",
+        "La cornice decorativa intorno alle carte antiche"
+      ],
+      correct: 1,
+      explanation: "Il reticolo geografico è una rete immaginaria formata dall'incrocio di linee orizzontali (paralleli) e verticali (meridiani) che permette di dare un 'indirizzo' preciso a ogni luogo della Terra.",
+      oralModel: "«Il reticolo geografico è l'insieme dei paralleli e dei meridiani: linee immaginarie che si incrociano sulla superficie terrestre per individuare con esattezza la posizione di ogni punto.»",
+      deepDive: "Proprio come nella battaglia navale incroci una lettera e un numero per trovare una casella, in geografia incroci un parallelo e un meridiano."
+    },
+    {
+      topic: "4",
+      question: "Qual è il parallelo fondamentale (0°) che divide la Terra nei due emisferi Boreale e Australe?",
+      options: [
+        "Il Meridiano di Greenwich",
+        "Il Tropico del Cancro",
+        "L'Equatore",
+        "Il Circolo Polare Artico"
+      ],
+      correct: 2,
+      explanation: "L'Equatore è la circonferenza massima perpendicolare all'asse terrestre: divide la Terra in Emisfero Boreale (a Nord) ed Emisfero Australe (a Sud).",
+      oralModel: "«L'Equatore è il parallelo fondamentale, corrispondente a 0° di latitudine, e divide il globo terrestre nell'emisfero boreale a Nord e in quello australe a Sud.»",
+      deepDive: "Tutti gli altri paralleli sono circonferenze parallele all'Equatore che diventano via via più piccole man mano che ci si avvicina ai Poli (dove diventano un semplice punto a 90°)."
+    },
+    {
+      topic: "4",
+      question: "Che cos'è la LONGITUDINE di un luogo?",
+      options: [
+        "La sua altezza sul livello del mare",
+        "La sua distanza angolare, misurata in gradi, dal Meridiano di Greenwich (Est o Ovest)",
+        "La sua distanza in chilometri dall'Equatore",
+        "La lunghezza del fiume più vicino"
+      ],
+      correct: 1,
+      explanation: "La longitudine misura quanto un punto si trova a Est oppure a Ovest rispetto al meridiano fondamentale (0°), che passa per l'osservatorio di Greenwich vicino a Londra.",
+      oralModel: "«La longitudine è la distanza angolare di un punto dal Meridiano di Greenwich, misurata in gradi verso Est o verso Ovest fino a un massimo di 180°.»",
+      deepDive: "Ricorda l'abbinamento chiave: Paralleli ↔ Latitudine (Nord/Sud); Meridiani ↔ Longitudine (Est/Ovest)."
+    },
+    {
+      topic: "4",
+      question: "In quale unità di misura si esprimono la latitudine e la longitudine?",
+      options: [
+        "In chilometri e metri",
+        "In gradi (°), primi (') e secondi ('')",
+        "In ore e minuti",
+        "In centimetri sulla carta"
+      ],
+      correct: 1,
+      explanation: "Poiché la Terra è una sfera, latitudine e longitudine sono misure di angoli calcolati dal centro della Terra: si esprimono quindi in gradi (°), primi (') e secondi ('').",
+      oralModel: "«Le coordinate geografiche si misurano in gradi, primi e secondi perché rappresentano la distanza angolare di un punto rispetto all'Equatore e al meridiano di Greenwich.»",
+      deepDive: "Per esempio, le coordinate approssimative di Roma sono: 41° 54' Nord (latitudine) e 12° 29' Est (longitudine)."
+    },
+
+    // ARGOMENTO 5
+    {
+      topic: "5",
+      question: "Quali sono le tre caratteristiche fondamentali di ogni carta geografica?",
+      options: [
+        "Colorata, plastificata e tascabile",
+        "Ridotta, approssimata e simbolica",
+        "Fisica, politica e stradale",
+        "Antica, moderna e digitale"
+      ],
+      correct: 1,
+      explanation: "Ogni carta è RIDOTTA (rimpicciolita secondo una scala), APPROSSIMATA (è impossibile riportare una superficie sferica su un piano senza deformazioni) e SIMBOLICA (usa segni e colori spiegati nella legenda).",
+      oralModel: "«Una carta geografica è sempre ridotta, perché rimpicciolisce la realtà in scala; approssimata, perché riporta una sfera su un piano deformandola un po'; e simbolica, perché usa simboli convenzionali.»",
+      deepDive: "Prova a schiacciare su un tavolo la buccia di mezza arancia senza romperla: è impossibile senza stirarla o strapparla! Ecco perché ogni planisfero è sempre 'approssimato'."
+    },
+    {
+      topic: "5",
+      question: "Che cosa significa una scala di riduzione '1 : 100.000' su una carta?",
+      options: [
+        "Che 1 centimetro sulla carta corrisponde a 100.000 centimetri (cioè 1 chilometro) nella realtà",
+        "Che la carta è stata stampata in 100.000 copie",
+        "Che 1 metro sulla carta corrisponde a 100 metri nella realtà",
+        "Che la montagna più alta è di 100.000 metri"
+      ],
+      correct: 0,
+      explanation: "Nella scala numerica '1 : 100.000', il primo numero (1) indica 1 cm sulla carta, mentre il secondo (100.000) indica di quante volte è stata rimpicciolita la realtà: 100.000 cm = 1.000 m = 1 km.",
+      oralModel: "«La scala 1 a 100.000 indica che 1 centimetro misurato sulla carta equivale a 100.000 centimetri nella realtà, cioè esattamente 1 chilometro.»",
+      deepDive: "Trucco veloce per passare da centimetri a chilometri: togli 5 zeri! 100.000 cm → togli 5 zeri → 1 km. 500.000 cm → togli 5 zeri → 5 km."
+    },
+    {
+      topic: "5",
+      question: "Tra una carta con scala 1 : 10.000 e una con scala 1 : 5.000.000, quale ha una SCALA PIÙ GRANDE e mostra più dettagli?",
+      options: [
+        "1 : 5.000.000, perché il numero 5.000.000 è più grande",
+        "1 : 10.000, perché il territorio è stato rimpicciolito meno volte e quindi si vedono molti dettagli",
+        "Mostrano esattamente gli stessi dettagli",
+        "Nessuna delle due mostra dettagli"
+      ],
+      correct: 1,
+      explanation: "La scala è una frazione (1/10.000 è molto più grande di 1/5.000.000). Nella carta 1:10.000 (pianta/mappa) vedi le singole strade e gli edifici; in quella 1:5.000.000 vedi un intero continente.",
+      oralModel: "«La scala più grande è 1 a 10.000: poiché la realtà è stata ridotta meno volte, la carta rappresenta un'area piccola ma con moltissimi dettagli.»",
+      deepDive: "Ricorda: denominatore piccolo = scala grande (molti dettagli, es. pianta di una città). Denominatore grande = scala piccola (pochi dettagli, es. planisfero)."
+    },
+    {
+      topic: "5",
+      question: "Quale tipo di carta geografica (in base al contenuto) useresti per scoprire dove si parlano le diverse lingue in Europa o dove piove di più?",
+      options: [
+        "Una carta politica",
+        "Una carta fisica",
+        "Una carta tematica",
+        "Una pianta catastale"
+      ],
+      correct: 2,
+      explanation: "Le carte tematiche servono proprio ad approfondire un tema specifico (clima, lingue, religioni, densità di popolazione, risorse economiche) usando colori e simboli dedicati.",
+      oralModel: "«Per studiare un fenomeno specifico come le lingue o il clima si usa una carta tematica, che rappresenta la distribuzione di un determinato dato sul territorio.»",
+      deepDive: "Ricapitolando in base al contenuto: Carta Fisica (natura: monti, fiumi, pianure), Carta Politica (Stati, confini, capitali), Carta Tematica (un fenomeno specifico)."
+    },
+
+    // ARGOMENTO 6
+    {
+      topic: "6",
+      question: "Devi mostrare come è cambiata la temperatura media di Pisa mese per mese da gennaio a dicembre. Qual è il grafico più adatto?",
+      options: [
+        "Il diagramma cartesiano",
+        "L'areogramma (grafico a torta)",
+        "L'ideogramma",
+        "La carta politica"
+      ],
+      correct: 0,
+      explanation: "Il diagramma cartesiano collega punti su due assi (orizzontale = tempo/mesi; verticale = valori/gradi) tramite una linea: è perfetto per vedere l'evoluzione di un fenomeno nel tempo.",
+      oralModel: "«Userei il diagramma cartesiano, perché permette di visualizzare chiaramente attraverso una linea come un dato varia nel corso del tempo.»",
+      deepDive: "I due assi del diagramma cartesiano si chiamano asse delle ascisse (orizzontale, spesso indica gli anni o i mesi) e asse delle ordinate (verticale, indica la quantità)."
+    },
+    {
+      topic: "6",
+      question: "Il territorio italiano è formato per il 35% da montagne, per il 42% da colline e per il 23% da pianure (totale 100%). Quale grafico rappresenta meglio queste proporzioni?",
+      options: [
+        "L'areogramma (grafico a torta)",
+        "Il diagramma cartesiano",
+        "Una scala grafica",
+        "Un planisfero fisico"
+      ],
+      correct: 0,
+      explanation: "L'areogramma divide una figura geometrica (di solito un cerchio) in settori proporzionali alle percentuali di un totale pari al 100%.",
+      oralModel: "«L'areogramma, detto anche grafico a torta, è ideale quando vogliamo mostrare come un intero (il 100%) si suddivide nelle sue diverse parti percentuali.»",
+      deepDive: "Il nome 'areogramma' deriva da 'area': ogni spicchio ha un'area proporzionale alla percentuale che rappresenta."
+    },
+    {
+      topic: "6",
+      question: "Che cos'è un ISTOGRAMMA?",
+      options: [
+        "Un grafico formato da rettangoli (colonne o barre) di diversa altezza o lunghezza per confrontare più dati",
+        "Un disegno di un albero dove ogni foglia vale un milione",
+        "Una tabella piena solo di parole senza numeri",
+        "Un cerchio diviso in spicchi"
+      ],
+      correct: 0,
+      explanation: "L'istogramma (o grafico a barre/colonne) affianca colonne di altezza proporzionale ai valori numerici: permette di confrontare subito chi ha di più e chi ha di meno.",
+      oralModel: "«L'istogramma è un grafico a colonne o a barre che serve a confrontare rapidamente diverse quantità, ad esempio la lunghezza dei principali fiumi o gli abitanti di varie regioni.»",
+      deepDive: "Può essere disegnato con colonne verticali oppure con barre orizzontali."
+    },
+    {
+      topic: "6",
+      question: "In un grafico sulla produzione di automobili, ogni piccola icona di un'auto 🚗 rappresenta 100.000 veicoli prodotti. Di che tipo di grafico si tratta?",
+      options: [
+        "Ideogramma",
+        "Diagramma cartesiano",
+        "Areogramma",
+        "Carta topografica"
+      ],
+      correct: 0,
+      explanation: "L'ideogramma utilizza un simbolo o un disegno stilizzato (l'icona) legato all'argomento studiato, assegnando a ciascun disegno un valore fisso spiegato nella legenda.",
+      oralModel: "«È un ideogramma: usa disegni stilizzati che richiamano subito l'oggetto dell'indagine, dove ogni simbolo corrisponde a una quantità stabilita nella legenda.»",
+      deepDive: "Gli ideogrammi sono molto usati sui libri di scuola e sui giornali perché sono immediati e intuitivi anche per chi non è esperto di statistica."
+    }
+  ];
+
+  let activeQuestions = [];
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+  let resultsByTopic = {};
+
+  function switchMode(mode) {
+    const studySec = document.getElementById('study-section');
+    const quizSec = document.getElementById('quiz-section');
+    const btnStudy = document.getElementById('btn-mode-study');
+    const btnQuiz = document.getElementById('btn-mode-quiz');
+
+    if (mode === 'study') {
+      studySec.classList.remove('hidden');
+      quizSec.classList.add('hidden');
+      btnStudy.classList.add('active');
+      btnQuiz.classList.remove('active');
+    } else {
+      studySec.classList.add('hidden');
+      quizSec.classList.remove('hidden');
+      btnStudy.classList.remove('active');
+      btnQuiz.classList.add('active');
+      if (activeQuestions.length === 0) {
+        initQuiz();
+      }
+    }
+  }
+
+  function filterStudy(topicId, btnElement) {
+    document.querySelectorAll('#study-nav .topic-pill').forEach(p => p.classList.remove('active'));
+    if (btnElement) btnElement.classList.add('active');
+
+    document.querySelectorAll('.study-card').forEach(card => {
+      if (topicId === 'all' || card.dataset.topic === topicId) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  function goToStudyTopic(topicId) {
+    switchMode('study');
+    const pills = document.querySelectorAll('#study-nav .topic-pill');
+    let targetPill = pills[0];
+    pills.forEach(p => {
+      if (p.textContent.trim().startsWith(topicId + '.')) {
+        targetPill = p;
+      }
+    });
+    filterStudy(topicId, targetPill);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function initQuiz() {
+    const selectedTopic = document.getElementById('quiz-topic-select').value;
+    if (selectedTopic === 'all') {
+      activeQuestions = [...questionsDB];
+    } else {
+      activeQuestions = questionsDB.filter(q => q.topic === selectedTopic);
+    }
+    currentIndex = 0;
+    score = 0;
+    resultsByTopic = {};
+    for (let k in topicNames) {
+      resultsByTopic[k] = { total: 0, correct: 0 };
+    }
+    document.getElementById('summary-area').classList.add('hidden');
+    document.getElementById('quiz-area').classList.remove('hidden');
+    updateScoreHeader();
+    renderQuestion();
+  }
+
+  function updateScoreHeader() {
+    document.getElementById('score-badge').textContent = `Punteggio: ${score} / ${activeQuestions.length}`;
+    const pct = activeQuestions.length ? (currentIndex / activeQuestions.length) * 100 : 0;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+  }
+
+  function renderQuestion() {
+    answered = false;
+    const q = activeQuestions[currentIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const optionsHtml = q.options.map((opt, idx) => `
+      <button class="option-btn" id="opt-${idx}" onclick="selectOption(${idx})">
+        <span class="option-letter">${letters[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `).join('');
+
+    document.getElementById('quiz-area').innerHTML = `
+      <div class="question-card">
+        <div class="q-meta">
+          <span class="q-tag">${topicNames[q.topic]}</span>
+          <span class="q-counter">Domanda ${currentIndex + 1} di ${activeQuestions.length}</span>
+        </div>
+        <div class="q-text">${q.question}</div>
+        <div class="options-list">${optionsHtml}</div>
+        <div id="feedback-container"></div>
+        <div class="quiz-footer">
+          <button class="btn-secondary" onclick="goToStudyTopic('${q.topic}')">📖 Rivedi la scheda di questo argomento</button>
+          <button class="btn-primary hidden" id="next-btn" onclick="nextQuestion()">
+            ${currentIndex < activeQuestions.length - 1 ? 'Prossima domanda →' : 'Vedi il riepilogo finale 🏁'}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function selectOption(selectedIdx) {
+    if (answered) return;
+    answered = true;
+
+    const q = activeQuestions[currentIndex];
+    const isCorrect = selectedIdx === q.correct;
+
+    resultsByTopic[q.topic].total += 1;
+    if (isCorrect) {
+      score += 1;
+      resultsByTopic[q.topic].correct += 1;
+    }
+
+    // Style buttons
+    q.options.forEach((_, idx) => {
+      const btn = document.getElementById(`opt-${idx}`);
+      btn.disabled = true;
+      if (idx === q.correct) {
+        btn.classList.add('correct');
+      } else if (idx === selectedIdx && !isCorrect) {
+        btn.classList.add('wrong');
+      }
+    });
+
+    const fbContainer = document.getElementById('feedback-container');
+    fbContainer.innerHTML = `
+      <div class="feedback-panel ${isCorrect ? 'is-correct' : 'is-wrong'}">
+        <div class="feedback-status">
+          ${isCorrect ? '✅ Ottimo lavoro! Risposta esatta.' : '💡 Non proprio, ma vediamo subito il perché!'}
+        </div>
+        <div class="study-block">
+          <h4>📘 Spiegazione per lo studio</h4>
+          <p>${q.explanation}</p>
+        </div>
+        <div class="oral-phrase">
+          <strong>🗣️ Come dirlo alla prof durante l'interrogazione:</strong>
+          ${q.oralModel}
+        </div>
+        <button class="deep-dive-toggle" onclick="toggleDeepDive()">🔍 Approfondisci / Trucco per ricordare</button>
+        <div class="deep-dive-content hidden" id="deep-dive-box">
+          ${q.deepDive}
+        </div>
+      </div>
+    `;
+
+    document.getElementById('next-btn').classList.remove('hidden');
+    updateScoreHeader();
+    document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / activeQuestions.length) * 100}%`;
+  }
+
+  function toggleDeepDive() {
+    const box = document.getElementById('deep-dive-box');
+    box.classList.toggle('hidden');
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < activeQuestions.length) {
+      renderQuestion();
+    } else {
+      showSummary();
+    }
+  }
+
+  function showSummary() {
+    document.getElementById('quiz-area').classList.add('hidden');
+    const summaryArea = document.getElementById('summary-area');
+    summaryArea.classList.remove('hidden');
+
+    const percentage = Math.round((score / activeQuestions.length) * 100);
+    let message = "";
+    if (percentage >= 85) {
+      message = "Preparazione eccellente! Sei pronto per affrontare l'interrogazione con grande sicurezza.";
+    } else if (percentage >= 60) {
+      message = "Buona base! Rivedi gli argomenti qui sotto dove hai avuto qualche dubbio per arrivare al top.";
+    } else {
+      message = "Ottimo inizio di allenamento! Usa i pulsanti qui sotto per rileggere le schede e riprova il quiz.";
+    }
+
+    let breakdownHtml = "";
+    for (let k in resultsByTopic) {
+      const stat = resultsByTopic[k];
+      if (stat.total > 0) {
+        const ok = stat.correct === stat.total;
+        breakdownHtml += `
+          <div class="breakdown-row">
+            <div>
+              <strong>${topicNames[k]}</strong><br>
+              <span style="font-size:0.88rem; color:var(--muted);">Risposte corrette: ${stat.correct} su ${stat.total}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <span style="font-weight:700; color:${ok ? 'var(--success)' : 'var(--warm)'};">
+                ${ok ? '✅ Tutto chiaro' : '⚠️ Da ripassare'}
+              </span>
+              <button class="btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="goToStudyTopic('${k}')">
+                Apri scheda
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    summaryArea.innerHTML = `
+      <div class="summary-card">
+        <div class="score-circle">
+          <span class="big">${score}/${activeQuestions.length}</span>
+          <span style="font-size:0.85rem; font-weight:700;">${percentage}%</span>
+        </div>
+        <h2 style="color:var(--primary-dark); margin-bottom:8px;">Sessione di studio completata!</h2>
+        <p style="max-width:560px; margin:0 auto; color:var(--text);">${message}</p>
+        <div class="topic-breakdown">
+          ${breakdownHtml}
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="initQuiz()">🔄 Ripeti questo quiz</button>
+          <button class="btn-secondary" onclick="switchMode('study')">📖 Torna alle schede di studio</button>
+        </div>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>
