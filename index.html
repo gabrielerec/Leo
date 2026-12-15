@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Didattiche Leo — 1ª Media</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --border: #cbd5e1;
+      --radius: 16px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Verdana", "Segoe UI", Tahoma, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 32px 20px;
+      border-bottom: 5px solid #134e4a;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 1rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    .status-bar {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .b-mat { background: #ccfbf1; color: #115e59; }
+    .b-art { background: #fef3c7; color: #92400e; }
+    .b-geo { background: #dbeafe; color: #1e40af; }
+    .b-ing { background: #ede9fe; color: #5b21b6; }
+    .b-sto { background: #fee2e2; color: #991b1b; }
+    .b-sci { background: #dcfce7; color: #166534; }
+    .b-alt { background: #e2e8f0; color: #334155; }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .open-label {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>App Didattiche di Leo</h1>
+  <p>Strumenti interattivi di studio, ripasso e verifica — 1ª Media</p>
+</header>
+
+<div class="container">
+  <div class="status-bar" id="status">Caricamento elenco schede...</div>
+  <div class="grid" id="apps-grid"></div>
+</div>
+
+<script>
+  const owner = "gabrielerec";
+  const repo = "Leo";
+
+  // Elenco di riserva nel caso GitHub API sia temporaneamente limitato
+  const fallbackFiles = [
+    "arte_egitto_leonardo.html",
+    "arte_mesopotamia_leonardo.html",
+    "geografia_prima_media.html",
+    "inglese_unit3_ipad.html",
+    "matematica_quattro_operazioni_leonardo.html"
+  ];
+
+  function getSubjectInfo(filename) {
+    const low = filename.toLowerCase();
+    if (low.includes("mat")) return { label: "Matematica", cls: "b-mat" };
+    if (low.includes("arte")) return { label: "Arte e Immagine", cls: "b-art" };
+    if (low.includes("geo")) return { label: "Geografia", cls: "b-geo" };
+    if (low.includes("ing")) return { label: "Inglese", cls: "b-ing" };
+    if (low.includes("sto")) return { label: "Storia", cls: "b-sto" };
+    if (low.includes("sci")) return { label: "Scienze", cls: "b-sci" };
+    return { label: "Materia", cls: "b-alt" };
+  }
+
+  function formatTitle(filename) {
+    return filename
+      .replace(/\.html$/i, "")
+      .replace(/_leonardo|_ipad|_prima_media/gi, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\w/g, c => c.toUpperCase());
+  }
+
+  function renderCards(files) {
+    const grid = document.getElementById("apps-grid");
+    const status = document.getElementById("status");
+    const htmlFiles = files.filter(f => f.endsWith(".html") && f.toLowerCase() !== "index.html");
+
+    status.textContent = `${htmlFiles.length} applicazioni disponibili`;
+
+    grid.innerHTML = htmlFiles.map(file => {
+      const subj = getSubjectInfo(file);
+      const title = formatTitle(file);
+      return `
+        <a class="card" href="./${encodeURIComponent(file)}">
+          <div>
+            <span class="badge ${subj.cls}">${subj.label}</span>
+            <h2>${title}</h2>
+          </div>
+          <div class="open-label">Apri scheda →</div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  async function loadRepoFiles() {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`);
+      if (!res.ok) throw new Error("API limit");
+      const data = await res.json();
+      const names = data.filter(item => item.type === "file").map(item => item.name);
+      renderCards(names);
+    } catch (err) {
+      renderCards(fallbackFiles);
+    }
+  }
+
+  loadRepoFiles();
+</script>
+</body>
+</html>
