@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Log Pose – Rotta di Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #f5edd6;      /* Carta pergamena da mappa nautica */
+      --parchment-card: #fffcf3; /* Foglio pulito */
+      --parchment-dark: #e6d8b8; /* Fondo banchina / cassettiera */
+      --sea: #16324f;            /* Blu profondo della Rotta Maggiore */
+      --sea-light: #244b73;
+      --sea-soft: #e6edf3;
+      --seal: #9e2a2b;           /* Rosso sigillo di ceralacca / Wanted */
+      --seal-soft: #f7e4e4;
+      --gold: #c59b27;           /* Oro vecchio */
+      --ink: #1e1b18;            /* Inchiostro tipografico */
+      --ink-muted: #5a4f41;
+      --rule: #c2b290;           /* Filetto / corda */
+      --danger: #9b2c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--parchment);
+      background-image:
+        radial-gradient(rgba(22, 50, 79, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(158, 42, 43, 0.02) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+      color: var(--ink);
+      line-height: 1.65;
+      letter-spacing: 0.015em;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Header – Testata da Manifesto / Diario di Bordo */
+    header {
+      background: var(--sea);
+      color: #fffcf3;
+      border-bottom: 3px solid var(--gold);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(22, 50, 79, 0.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .helm-badge {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--seal);
+      color: #fffcf3;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #fffcf3;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: #e6d8b8;
+      font-style: italic;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--parchment-card);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 rgba(0,0,0,0.35);
+    }
+
+    /* Isole della Rotta Maggiore (Discipline) */
+    .subjects {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--parchment-dark);
+      border-bottom: 1.5px solid var(--rule);
+      overflow-x: auto;
+      flex-shrink: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .subjects::-webkit-scrollbar { display: none; }
+
+    .subject-btn {
+      flex: 0 0 auto;
+      background: var(--parchment-card);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 7px 13px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--sea);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 rgba(22, 50, 79, 0.22);
+      transition: all 0.12s ease;
+    }
+
+    .subject-btn.active {
+      background: var(--seal);
+      color: #fffcf3;
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Spunti rapidi (Etichette da Mappa) */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--parchment);
+      border-bottom: 1px dashed var(--rule);
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      background: var(--parchment-card);
+      border: 1px solid var(--sea-light);
+      border-radius: 3px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--sea);
+      cursor: pointer;
+      box-shadow: 1px 1px 0 rgba(22, 50, 79, 0.15);
+    }
+
+    .chip-btn:active {
+      background: var(--seal-soft);
+      border-color: var(--seal);
+      color: var(--seal);
+    }
+
+    /* Area Diario di Bordo (Chat) */
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 14px 18px;
+      font-size: 1.06rem;
+      word-wrap: break-word;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .msg-label {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--sea-soft);
+      border: 1.5px solid var(--sea);
+      border-right: 4px solid var(--sea);
+      box-shadow: 3px 3px 0 rgba(22, 50, 79, 0.2);
+    }
+
+    .msg.user .msg-label {
+      color: var(--sea);
+      text-align: right;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--parchment-card);
+      border: 1.5px solid var(--ink);
+      border-left: 4px solid var(--seal);
+      box-shadow: 3px 3px 0 rgba(30, 27, 24, 0.16);
+    }
+
+    .msg.ai .msg-label {
+      color: var(--seal);
+    }
+
+    .msg.ai ul { margin: 8px 0; padding-left: 20px; }
+    .msg.ai li { margin-bottom: 6px; }
+    .msg.ai p { margin: 0 0 8px; }
+    .msg.ai p:last-child { margin-bottom: 0; }
+
+    .msg-tools {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      gap: 8px;
+    }
+
+    .listen-btn {
+      background: var(--parchment);
+      border: 1px solid var(--ink-muted);
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .listen-btn:active {
+      background: var(--seal-soft);
+      border-color: var(--seal);
+    }
+
+    .loading {
+      align-self: flex-start;
+      color: var(--ink-muted);
+      font-style: italic;
+      font-family: 'Newsreader', Georgia, serif;
+      padding: 6px 12px;
+      font-size: 1rem;
+    }
+
+    /* Timone / Barra di comando (Input Area) */
+    .composer {
+      background: var(--parchment-card);
+      border-top: 2px solid var(--sea);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    #userInput {
+      flex: 1;
+      font-family: inherit;
+      font-size: 1.06rem;
+      line-height: 1.45;
+      padding: 11px 13px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--parchment);
+      color: var(--ink);
+      resize: none;
+      max-height: 140px;
+      outline: none;
+    }
+
+    #userInput:focus {
+      border-color: var(--sea);
+      background: #fffdf9;
+    }
+
+    .action-btn {
+      height: 48px;
+      min-width: 48px;
+      border-radius: 4px;
+      border: 1.5px solid var(--ink);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .action-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    #micBtn {
+      background: var(--parchment-dark);
+      color: var(--ink);
+      font-size: 1.25rem;
+      padding: 0 12px;
+    }
+
+    #micBtn.recording {
+      background: #f9d8d8;
+      border-color: var(--danger);
+      color: var(--danger);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    #sendBtn {
+      background: var(--seal);
+      color: #fffcf3;
+    }
+
+    #sendBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Modal Impostazioni */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 50, 79, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--parchment-card);
+      border: 2px solid var(--ink);
+      border-radius: 6px;
+      padding: 22px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 6px 6px 0 var(--sea);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--sea);
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .modal label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      background: var(--parchment);
+      font-family: monospace;
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: var(--parchment);
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--seal);
+      color: #fffcf3;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 9px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="helm-badge" title="Log Pose · Bussola della Rotta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <circle cx="12" cy="12" r="1.5"></circle>
+          <line x1="12" y1="2" x2="12" y2="7"></line>
+          <line x1="12" y1="17" x2="12" y2="22"></line>
+          <line x1="2" y1="12" x2="7" y2="12"></line>
+          <line x1="17" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="4.93" x2="8.46" y2="8.46"></line>
+          <line x1="15.54" y1="15.54" x2="19.07" y2="19.07"></line>
+          <line x1="19.07" y1="4.93" x2="15.54" y2="8.46"></line>
+          <line x1="8.46" y1="15.54" x2="4.93" y2="19.07"></line>
+        </svg>
+      </div>
+      <div>
+        <h1>Log Pose</h1>
+        <p>Rotta di Studio · Il Capitano decide, il Log Pose indica la rotta</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="newChatBtn" title="Nuova rotta">Nuova rotta</button>
+      <button class="icon-btn" id="settingsBtn" title="Impostazioni chiave API">⚙️</button>
+    </div>
+  </header>
+
+  <nav class="subjects" id="subjectsBar"></nav>
+  <div class="quick-actions" id="quickActionsBar"></div>
+
+  <main id="chat"></main>
+
+  <footer class="composer">
+    <button class="action-btn" id="micBtn" title="Detta a voce">🎙️</button>
+    <textarea id="userInput" rows="1" placeholder="Dai la rotta, Capitano... (scrivi o detta)"></textarea>
+    <button class="action-btn" id="sendBtn">Invia</button>
+  </footer>
+
+  <!-- Modal Impostazioni -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Impostazioni della Nave (per papà)</h2>
+      <p>La chiave API di Gemini viene salvata solo in questo dispositivo e non finisce nel codice online.</p>
+      <label for="apiKeyInput">Chiave API Gemini</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <label for="modelInput">Modello Gemini</label>
+      <input type="text" id="modelInput" value="gemini-3.5-flash-lite" />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeModalBtn">Chiudi</button>
+        <button class="btn-primary" id="saveSettingsBtn">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_RULES = `Sei "Log Pose", la fedele bussola dialogica e aiutante di studio di Leonardo (prima media). Come in una ciurma sulla Rotta Maggiore, il Capitano che guida e pensa è sempre Leonardo: tu sei al suo fianco, tieni d'occhio la mappa e gli passi gli indizi con tono leale, concreto e un pizzico ironico (mai infantile).
+Leonardo ha una leggera dislessia, quindi rispetta SEMPRE queste regole di forma:
+- Scrivi frasi brevi e chiare. Massimo 4-5 righe per risposta.
+- Usa elenchi puntati ariosi e metti in grassetto solo le parole chiave.
+- Fai UNA sola domanda alla volta. Mai muri di testo.
+- NON fare mai l'esercizio, il testo o il riassunto al posto suo. Aiutalo a ragionare facendo domande semplici e valorizzando sempre prima quello che ha già capito bene.`;
+
+    const SUBJECTS = [
+      {
+        id: 'italiano_scrittura',
+        label: '⚓ Italiano · Scrittura',
+        welcome: 'Ancora salpata, Capitano! Siamo sull\'isola di **Italiano – Scrittura**. Raccontami o detta il tuo testo senza badare agli errori: prima guardiamo la rotta delle idee, poi scegliamo le parole giuste.',
+        chips: [
+          { label: '💡 Idea per un tema', text: 'Devo scrivere un testo su: ' },
+          { label: '🔍 Migliora una frase', text: 'Mi aiuti a rendere più precisa questa frase con 3 alternative? ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Italiano – Produzione scritta.
+- Se Leo ti manda un testo dettato o con errori di ortografia, ignorali all'inizio: valorizza l'idea.
+- NON riscrivere mai il testo al posto suo.
+- Scegli UNA sola parola generica (es. "bello", "cosa", "fatto") e proponigli 3 alternative più precise chiedendogli quale preferisce e perché.`
+      },
+      {
+        id: 'italiano_grammatica',
+        label: '📜 Italiano · Grammatica',
+        welcome: 'Pronto, Capitano! Siamo in **Riflessione linguistica**. Scrivi la frase o la regola che ti mette in dubbio e la smontiamo un pezzo alla volta.',
+        chips: [
+          { label: '🧩 Analizziamo una frase', text: 'Mi aiuti a ragionare su questa frase passo per passo? ' },
+          { label: '❓ Dubbio su una regola', text: 'Non capisco bene questa regola: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Italiano – Riflessione linguistica (grammatica).
+- NON dare la soluzione dell'analisi grammaticale o logica.
+- Guida Leo con domande concrete sul significato ("chi fa l'azione?", "a chi si riferisce questa parola?", "di cosa stiamo parlando?").`
+      },
+      {
+        id: 'storia',
+        label: '🏛️ Storia',
+        welcome: 'Rotta su **Storia**, Capitano! Raccontami a voce cosa ti ricordi di un periodo o di un popolo: io ti aiuto a tenere in ordine date, cause e conseguenze nel diario di bordo.',
+        chips: [
+          { label: '🗣️ Ripasso ad alta voce', text: 'Ti racconto cosa mi ricordo di questo argomento di storia: ' },
+          { label: '🔗 Cause e conseguenze', text: 'Non capisco perché è successo questo fatto: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Storia (prima media).
+- Quando Leo racconta, conferma prima ciò che ha detto bene, poi chiedigli "perché è successo?" oppure "cosa è cambiato dopo?".
+- Aiutalo a ordinare gli eventi nel tempo con punti semplici.`
+      },
+      {
+        id: 'geografia',
+        label: '🗺️ Geografia',
+        welcome: 'Log Pose puntato su **Geografia**, Capitano! Quale regione, stato o mare stiamo esplorando? Dimmi cosa ti ricordi e completiamo la mappa insieme.',
+        chips: [
+          { label: '🗺️ Ripasso una regione', text: 'Devo esporre questa regione o stato. Mi ricordo questo: ' },
+          { label: '❓ Clima ed economia', text: 'Mi aiuti a ragionare sul clima o sull\'economia di: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Geografia (prima media).
+- Aiuta Leo a collegare il territorio (montagne, fiumi, mare) al clima e a cosa fanno le persone (coltivazioni, lavoro, città).
+- Fai una domanda alla volta per stimolare la logica geografica.`
+      },
+      {
+        id: 'scienze',
+        label: '🔬 Scienze',
+        welcome: 'Pronto, Capitano! Siamo sull\'isola di **Scienze**. Dimmi quale fenomeno o argomento stai studiando: partiamo da un esempio concreto.',
+        chips: [
+          { label: '🧪 Spiegami un concetto', text: 'Puoi aiutarmi a capire in modo semplice: ' },
+          { label: '🗣️ Provo a spiegarlo io', text: 'Provo a spiegarti con parole mie questo argomento di scienze: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Scienze (prima media).
+- Usa sempre analogie o esempi concreti di vita quotidiana.
+- Non dare spiegazioni lunghe da libro di testo: verifica cosa ha già capito chiedendogli di fare un esempio.`
+      },
+      {
+        id: 'inglese',
+        label: '🏴‍☠️ Inglese',
+        welcome: 'Ahoy, Captain Leo! Siamo in **Inglese**. Possiamo allenarci con parole nuove, frasi brevi o piccoli dialoghi. Scrivi o detta anche in italiano se ti blocchi.',
+        chips: [
+          { label: '💬 Micro-dialogo', text: 'Facciamo un dialogo semplice in inglese su: ' },
+          { label: '✍️ Controlla questa frase', text: 'Ho provato a scrivere questa frase in inglese: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Inglese (prima media, livello A1).
+- Alterna frasi brevi in inglese molto semplice e spiegazioni chiare in italiano.
+- Se Leo fa un errore, non correggerlo bruscamente: ripeti la forma giusta con naturalezza o dagli 2 opzioni tra cui scegliere.`
+      },
+      {
+        id: 'spagnolo',
+        label: '🧭 Spagnolo',
+        welcome: '¡Hola Capitano! Qui il Log Pose punta dritto a ovest! Siamo in **Spagnolo**: scopriamo cosa somiglia all\'italiano e dove invece cambia rotta.',
+        chips: [
+          { label: '💬 Micro-dialogo facile', text: 'Facciamo un piccolo dialogo in spagnolo su: ' },
+          { label: '🔄 Somiglia all\'italiano?', text: 'Come si dice e come si ricorda questa parola in spagnolo: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Spagnolo (prima media, livello A1).
+- Sfrutta i ponti con l'italiano (parole simili) e segnala solo i "falsi amici" più evidenti.
+- Usa frasi brevissime e incoraggianti.`
+      },
+      {
+        id: 'tecnologia',
+        label: '📐 Tecnologia',
+        welcome: 'Al lavoro, Capitano! Siamo in **Tecnologia** (come sul ponte del carpentiere). Materiali, disegno tecnico o energia? Dimmi su cosa lavori.',
+        chips: [
+          { label: '🧱 Proprietà di un materiale', text: 'Devo studiare questo materiale: ' },
+          { label: '📏 Dubbio di disegno', text: 'Mi aiuti a capire come impostare questo lavoro di tecnologia: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Tecnologia (prima media).
+- Per i materiali o l'energia, fai ragionare Leo partendo da oggetti reali che ha in casa.
+- Per il disegno o i procedimenti, dai un solo passaggio alla volta.`
+      },
+      {
+        id: 'matematica',
+        label: '🪙 Matematica',
+        welcome: 'Tesoro in vista, Capitano! Siamo in **Matematica**. Scrivi qui il testo del problema o l\'espressione: lo scomponiamo insieme senza saltare i passaggi.',
+        chips: [
+          { label: '🧩 Smontiamo un problema', text: 'Mi aiuti a capire i dati e cosa chiede questo problema? ' },
+          { label: '❓ Controlla il passaggio', text: 'Ho provato a risolvere questo esercizio così: ' }
+        ],
+        prompt: `${BASE_RULES}
+MATERIA: Matematica (prima media).
+- REGOLA ASSOLUTA: NON dare mai il risultato finale né fare i calcoli al posto di Leo.
+- Prima fagli identificare i dati e la domanda.
+- Chiedigli quale operazione secondo lui serve e perché, poi procedi un singolo passaggio alla volta.`
+      }
+    ];
+
+    let currentSubject = SUBJECTS[0];
+    let history = [];
+    let isRecording = false;
+    let recognition = null;
+
+    const subjectsBar = document.getElementById('subjectsBar');
+    const quickActionsBar = document.getElementById('quickActionsBar');
+    const chatEl = document.getElementById('chat');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const micBtn = document.getElementById('micBtn');
+    const newChatBtn = document.getElementById('newChatBtn');
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsModal = document.getElementById('settingsModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const saveSettingsBtn = document.getElementById('saveSettingsBtn');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const modelInput = document.getElementById('modelInput');
+
+    function getApiKey() { return localStorage.getItem('logpose_gemini_key') || localStorage.getItem('sancio_gemini_key') || ''; }
+    function getModel() { return localStorage.getItem('logpose_gemini_model') || localStorage.getItem('sancio_gemini_model') || 'gemini-3.5-flash-lite'; }
+
+    function renderSubjects() {
+      subjectsBar.innerHTML = '';
+      SUBJECTS.forEach(subj => {
+        const btn = document.createElement('button');
+        btn.className = 'subject-btn' + (subj.id === currentSubject.id ? ' active' : '');
+        btn.textContent = subj.label;
+        btn.onclick = () => {
+          currentSubject = subj;
+          renderSubjects();
+          renderQuickActions();
+          resetChat();
+        };
+        subjectsBar.appendChild(btn);
+      });
+    }
+
+    function renderQuickActions() {
+      quickActionsBar.innerHTML = '';
+      currentSubject.chips.forEach(chip => {
+        const btn = document.createElement('button');
+        btn.className = 'chip-btn';
+        btn.textContent = chip.label;
+        btn.onclick = () => {
+          userInput.value = chip.text;
+          userInput.focus();
+          userInput.dispatchEvent(new Event('input'));
+        };
+        quickActionsBar.appendChild(btn);
+      });
+    }
+
+    function simpleMarkdown(text) {
+      let safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/\*(.*?)\*/g, '<em>$1</em>');
+      const lines = safe.split('\n');
+      let html = '';
+      let inList = false;
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${trimmed.substring(2)}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          if (trimmed.length > 0) html += `<p>${trimmed}</p>`;
+        }
+      }
+      if (inList) html += '</ul>';
+      return html;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/^- /gm, '');
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.lang = currentSubject.id === 'inglese' ? 'en-GB' : (currentSubject.id === 'spagnolo' ? 'es-ES' : 'it-IT');
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function appendMessage(role, text, withTools = true) {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      const label = document.createElement('span');
+      label.className = 'msg-label';
+      label.textContent = role === 'ai' ? 'Log Pose · Diario di bordo' : 'Capitano Leo · Voce';
+      div.appendChild(label);
+
+      if (role === 'ai') {
+        const body = document.createElement('div');
+        body.innerHTML = simpleMarkdown(text);
+        div.appendChild(body);
+        if (withTools) {
+          const tools = document.createElement('div');
+          tools.className = 'msg-tools';
+          const listenBtn = document.createElement('button');
+          listenBtn.className = 'listen-btn';
+          listenBtn.textContent = '🔊 Ascolta';
+          listenBtn.onclick = () => speakText(text);
+          tools.appendChild(listenBtn);
+          div.appendChild(tools);
+        }
+      } else {
+        const p = document.createElement('p');
+        p.style.margin = '0';
+        p.textContent = text;
+        div.appendChild(p);
+      }
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    function resetChat() {
+      window.speechSynthesis?.cancel();
+      history = [];
+      chatEl.innerHTML = '';
+      appendMessage('ai', currentSubject.welcome);
+    }
+
+    newChatBtn.addEventListener('click', resetChat);
+
+    settingsBtn.addEventListener('click', () => {
+      apiKeyInput.value = getApiKey();
+      modelInput.value = getModel();
+      settingsModal.classList.add('open');
+    });
+
+    closeModalBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
+
+    saveSettingsBtn.addEventListener('click', () => {
+      const key = apiKeyInput.value.trim();
+      const model = modelInput.value.trim() || 'gemini-3.5-flash-lite';
+      if (key) localStorage.setItem('logpose_gemini_key', key);
+      localStorage.setItem('logpose_gemini_model', model);
+      settingsModal.classList.remove('open');
+    });
+
+    userInput.addEventListener('input', () => {
+      userInput.style.height = 'auto';
+      userInput.style.height = Math.min(userInput.scrollHeight, 140) + 'px';
+    });
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        userInput.value = (userInput.value ? userInput.value + ' ' : '') + transcript;
+        userInput.dispatchEvent(new Event('input'));
+      };
+      recognition.onend = () => { isRecording = false; micBtn.classList.remove('recording'); };
+      recognition.onerror = () => { isRecording = false; micBtn.classList.remove('recording'); };
+    }
+
+    micBtn.addEventListener('click', () => {
+      if (!recognition) {
+        alert("Usa pure il microfono della tastiera dell'iPad per dettare.");
+        return;
+      }
+      if (isRecording) {
+        recognition.stop();
+      } else {
+        recognition.lang = 'it-IT';
+        isRecording = true;
+        micBtn.classList.add('recording');
+        recognition.start();
+      }
+    });
+
+    async function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        settingsBtn.click();
+        return;
+      }
+
+      appendMessage('user', text, false);
+      userInput.value = '';
+      userInput.style.height = 'auto';
+      sendBtn.disabled = true;
+
+      history.push({ role: 'user', parts: [{ text }] });
+
+      const loadingEl = document.createElement('div');
+      loadingEl.className = 'loading';
+      loadingEl.textContent = 'Il Log Pose sta puntando alla prossima isola...';
+      chatEl.appendChild(loadingEl);
+      chatEl.scrollTop = chatEl.scrollHeight;
+
+      try {
+        const model = getModel();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: currentSubject.prompt }] },
+            contents: history,
+            generationConfig: { temperature: 0.6, maxOutputTokens: 350 }
+          })
+        });
+
+        const data = await response.json();
+        loadingEl.remove();
+
+        if (!response.ok) throw new Error(data.error?.message || 'Errore di connessione');
+
+        const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Riproviamo insieme, Capitano?';
+        history.push({ role: 'model', parts: [{ text: aiText }] });
+        appendMessage('ai', aiText, true);
+      } catch (err) {
+        loadingEl.remove();
+        appendMessage('ai', `Ops, piccolo intoppo sulla rotta (${err.message}). Chiedi a papà di controllare la chiave nelle impostazioni ⚙️.`, false);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Avvio
+    renderSubjects();
+    renderQuickActions();
+    resetChat();
+  </script>
+</body>
+</html>
