@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Tutor Concorso DS (Aggiornato 2026)</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --primary: #1f3a5f;
+      --primary-light: #e8eef5;
+      --accent: #b85d3b;
+      --text: #1e242b;
+      --text-muted: #5b6673;
+      --border: #dcd8cf;
+      --user-msg: #1f3a5f;
+      --ai-msg: #ffffff;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn:active { background: rgba(255,255,255,0.3); }
+
+    .controls {
+      background: var(--surface);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    select {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .start-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .start-btn:active { opacity: 0.85; }
+
+    #chat {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-msg);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--ai-msg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    .msg.ai p { margin-bottom: 8px; }
+    .msg.ai p:last-child { margin-bottom: 0; }
+    .msg.ai ul, .msg.ai ol { margin: 6px 0 8px 18px; }
+    .msg.ai strong { color: var(--primary); }
+
+    .msg-tools {
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid #f0ede6;
+      padding-top: 6px;
+    }
+
+    .mini-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.speaking {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .typing {
+      align-self: flex-start;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 4px 8px;
+    }
+
+    .input-area {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    textarea {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: none;
+      max-height: 110px;
+      min-height: 42px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .action-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #micBtn {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    #micBtn.recording {
+      background: #d93025;
+      color: #fff;
+      animation: pulse 1.2s infinite;
+    }
+
+    #sendBtn {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .modal h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input[type="password"],
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tutor Concorso DS</h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="clearBtn" title="Nuova chat">Nuova</button>
+      <button class="icon-btn" id="settingsBtn" title="Impostazioni">⚙️ API</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="controls-row">
+      <select id="areaSelect">
+        <option value="A">Area A – Normativa e Ordinamenti (agg. 2026)</option>
+        <option value="B">Area B – Organizzazioni complesse e Leadership</option>
+        <option value="C">Area C – PTOF, SNV, RAV, PdM, Rendicontazione</option>
+        <option value="D">Area D – Inclusione, Digitale e IA a scuola</option>
+        <option value="E">Area E – Lavoro pubblico e Gestione personale</option>
+        <option value="F">Area F – Valutazione DS (DL 71/24), Condotta e Apprendimenti</option>
+        <option value="G">Area G – Diritto civile, amministrativo e penale</option>
+        <option value="H">Area H – Contabilità (DI 129/18) e Contratti (DLgs 36/23)</option>
+        <option value="I">Area I – Sistemi educativi UE</option>
+        <option value="NOV">Novità 2023–2026 (Focus Riforme recenti)</option>
+        <option value="EN">Prova di Lingua Inglese</option>
+      </select>
+    </div>
+    <div class="controls-row">
+      <select id="modeSelect">
+        <option value="maieutico">Dialogo Maieutico (Ripasso orale)</option>
+        <option value="caso">Caso Pratico da Dirigente</option>
+        <option value="quiz">Quiz con Distrattori (Analisi linguistica)</option>
+      </select>
+      <button class="start-btn" id="startBtn">Avvia</button>
+    </div>
+  </div>
+
+  <main id="chat">
+    <div class="msg ai">
+      <p>Ciao Gabriele! Ho aggiornato il tutor del <strong>Concorso Dirigenti Scolastici</strong> con le novità normative <strong>2023–2026</strong> (inclusa una voce dedicata nel menu).</p>
+      <p>Scegli un'<strong>Area Tematica</strong> e una <strong>modalità</strong>, poi tocca <strong>Avvia</strong>. Puoi rispondermi scrivendo o con il microfono 🎤.</p>
+    </div>
+  </main>
+
+  <div class="input-area">
+    <button class="action-btn" id="micBtn" title="Detta risposta">🎤</button>
+    <textarea id="userInput" rows="1" placeholder="Scrivi o detta la risposta..."></textarea>
+    <button class="action-btn" id="sendBtn" title="Invia">➤</button>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h2>Impostazioni Gemini API</h2>
+      <div class="field">
+        <label for="apiKeyInput">API Key (salvata solo sul tuo dispositivo)</label>
+        <input type="password" id="apiKeyInput" placeholder="AIzaSy...">
+      </div>
+      <div class="field">
+        <label for="modelInput">Modello Gemini</label>
+        <input type="text" id="modelInput" value="gemini-2.5-flash">
+      </div>
+      <div class="field checkbox-field">
+        <input type="checkbox" id="autoSpeakCheck">
+        <label for="autoSpeakCheck" style="margin:0; font-weight:normal;">Leggi automaticamente ad alta voce le risposte</label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="closeSettingsBtn">Chiudi</button>
+        <button class="btn-primary" id="saveSettingsBtn">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Quadro di riferimento ufficiale (D.M. 194/2022) + Novità normative 2023-2026
+    const AREAS = {
+      A: "Area A - Normativa riferita al sistema educativo e agli ordinamenti degli studi: Costituzione, D.Lgs. 297/1994, L. 59/1997, DPR 275/1999 (autonomia), D.Lgs. 165/2001, D.Lgs. 76/2005, DM 139/2007 (obbligo istruzione), DPR 81/2009 e 89/2009, DPR 88/2010 e 89/2010, L. 107/2015, D.Lgs. 61/2017, D.Lgs. 62/2017, D.Lgs. 65/2017 (0-6), L. 92/2019 (Ed. Civica), L. 99/2022 (ITS), DM 328/2022 (Orientamento), L. 159/2023 (DL Caivano). NOVITÀ 2023-2026: Nuove Indicazioni Nazionali per il I ciclo (sostituiscono DM 254/2012 dall'a.s. 2026/2027, separazione Storia/Geografia nei primi due anni), filiera tecnologico-professionale, nuove Linee guida Educazione Civica e cittadinanza digitale, divieto di smartphone in classe nel I ciclo anche per scopi didattici.",
+      B: "Area B - Conduzione delle organizzazioni complesse e gestione dei gruppi: modelli e stili di leadership (Goleman, Mintzberg, Weick), empowerment, management pubblico, controllo di gestione, comunicazione istituzionale e relazioni scuola-famiglia. Norme: L. 241/1990, D.Lgs. 297/1994, DPR 249/1998 e DPR 235/2007 (Statuto studenti), D.Lgs. 286/1999, L. 150/2000, D.Lgs. 165/2001, D.Lgs. 196/2003 e GDPR, D.Lgs. 81/2008, D.Lgs. 150/2009, D.Lgs. 33/2013, L. 71/2017 (bullismo/cyberbullismo) e Legge 2024 di riforma su prevenzione e contrasto bullismo/cyberbullismo, DI 129/2018.",
+      C: "Area C - Processi di programmazione, gestione e valutazione delle istituzioni scolastiche: PTOF, autonomia (DPR 275/1999), organi collegiali (D.Lgs. 297/1994), Sistema Nazionale di Valutazione (DPR 80/2013), soggetti (INVALSI, INDIRE, contingente ispettivo), fasi, RAV, Piano di miglioramento (PdM), Rendicontazione sociale, L. 107/2015.",
+      D: "Area D - Organizzazione degli ambienti di apprendimento, inclusione e innovazione digitale: L. 517/1977, L. 104/1992, L. 170/2010 (DSA), Direttiva 27/12/2012 (BES), D.Lgs. 66/2017 e D.Lgs. 96/2019, DI 182/2020 e DI 153/2023 (PEI), Linee guida alunni stranieri/adottati. Digitale: PNSD (DM 851/2015), CAD, Scuola 4.0 (DM 161/2022), PNRR. NOVITÀ 2024-2026: Linee guida MIM sull'uso dell'Intelligenza Artificiale a scuola (IA antropocentrica, etica, sicura, protezione dati personali) e divieto uso smartphone in classe nel primo ciclo.",
+      E: "Area E - Organizzazione del lavoro e gestione del personale: D.Lgs. 165/2001 (art. 25 ruolo DS, potere disciplinare art. 55 e ss., incompatibilità art. 53), L. 300/1970, L. 146/1990 (sciopero), D.Lgs. 151/2001, D.Lgs. 150/2009, L. 190/2012 (anticorruzione), D.Lgs. 33/2013 (trasparenza), DPR 62/2013, D.Lgs. 24/2023 (whistleblowing), CCNL Istruzione e Ricerca. NOVITÀ 2024-2026: DL 71/2024 art. 13 sul nuovo sistema di valutazione dei Dirigenti Scolastici e modifiche al reclutamento DS (DM 107/2023).",
+      F: "Area F - Valutazione e autovalutazione del personale, degli apprendimenti e dei sistemi scolastici: Comitato valutazione docenti, periodo di prova docenti neoassunti (DM 850/2015 e DM 226/2022) e dirigenti (DM 956/2019), rilevazioni INVALSI e OCSE-PISA/IEA. NOVITÀ 2024-2026: 1) Valutazione Dirigenti Scolastici: DL 31 maggio 2024 n. 71 art. 13 (avvio sistema nazionale di valutazione DS dall'a.s. 2024/2025, superamento vincolo triennalità, 80% punteggio su rilevazioni oggettive e retribuzione di risultato). 2) Voto di condotta e valutazione studenti: Legge 1 ottobre 2024 n. 150 (modifica D.Lgs. 62/2017): insufficienza (<6) in condotta comporta non ammissione alla classe successiva o esame di Stato; 6 in condotta alle superiori sospende il giudizio con elaborato di cittadinanza; sanzioni educative (cittadinanza solidale). 3) Esame di Stato II ciclo (Esame di maturità): novità nella prova orale dall'a.s. 2025/2026.",
+      G: "Area G - Elementi di diritto civile, amministrativo e penale: Codice civile (persone, responsabilità genitoriale, tutela, obbligazioni, contratti), Diritto amministrativo (L. 241/1990 procedimento, atto, accesso documenti; D.Lgs. 33/2013 accesso civico; D.Lgs. 104/2010 processo amministrativo; DPR 1199/1971 ricorsi), Diritto penale (delitti contro la PA, famiglia, persona e minorenni).",
+      H: "Area H - Contabilità di Stato, gestione finanziaria scolastica e contratti pubblici: L. 196/2009, DI 129/2018 (Programma Annuale, Conto consuntivo, variazioni, fondo minute spese, inventari, revisori dei conti, attività negoziale), D.Lgs. 36/2023 (Nuovo Codice dei contratti pubblici: principi, RUP, sottosoglia, affidamento diretto, MePA, CONSIP, CIG, CUP, DURC, ANAC).",
+      I: "Area I - Sistemi educativi dei Paesi dell'Unione Europea: Eurydice, educazione e cura prima infanzia, Piano d'azione per l'istruzione digitale (2021-2027), Erasmus+, eTwinning, EsaBac, inclusione UE, insegnamento lingue straniere, IFP/VET, STEM, valutazione delle scuole in Europa.",
+      NOV: "FOCUS NOVITÀ NORMATIVE 2023-2026: 1) Valutazione Dirigenti Scolastici (DL 71/2024 art. 13, avvio dall'a.s. 2024/2025, 80 punti su rilevazioni oggettive, componente regionale a.s. 2025/2026, legata alla retribuzione di risultato). 2) Riforma del voto di condotta e tutela personale scolastico (L. 1 ottobre 2024 n. 150, modifica D.Lgs. 62/2017): <6 in condotta = bocciatura/non ammissione, 6 alle superiori = sospensione del giudizio, sanzioni educative/cittadinanza solidale. 3) Nuove Indicazioni Nazionali per il I ciclo (sostituiscono DM 254/2012 dall'a.s. 2026/2027). 4) Riforma bullismo e cyberbullismo (legge maggio 2024). 5) Linee guida sull'Intelligenza Artificiale a scuola (IA antropocentrica, sicura ed etica). 6) Esame di maturità II ciclo (novità prova orale dall'a.s. 2025/2026). 7) Divieto smartphone in classe nel I ciclo.",
+      EN: "Prova di Lingua Inglese (Livello B2): comprensione e lessico basati su documenti europei e OCSE in tema di educazione inclusiva, DigCompEdu, linee guida etiche sull'intelligenza artificiale a scuola, risultati PISA, educazione alla sostenibilità e alla cittadinanza."
+    };
+
+    const MODES = {
+      maieutico: "Modalità DIALOGO MAIEUTICO: fai UNA domanda aperta alla volta (stile ripasso orale). Aspetta la risposta dell'utente. Non dare subito la soluzione: valorizza ciò che è corretto, segnala imprecisioni o norme mancanti con un breve stimolo maieutico, e solo dopo proponi la domanda successiva. Sii sintetico e diretto, ideale anche per essere ascoltato ad alta voce.",
+      caso: "Modalità CASO PRATICO: presenta un breve scenario realistico e problematico che un Dirigente Scolastico deve affrontare a scuola (es. collegio, genitore, sicurezza, contratto, sanzione disciplinare secondo L. 150/2024, valutazione DS, uso IA a scuola, bilancio). Chiedi come agiresti citando la norma di riferimento. Aspetta la risposta, poi valuta la decisione dal punto di vista giuridico e manageriale.",
+      quiz: "Modalità QUIZ CON DISTRATTORI: crea UN quesito a risposta multipla (A, B, C, D) in stile prova preselettiva Concorso DS. Costruisci i distrattori usando tecniche realistiche (parole assolute come 'esclusivamente'/'solo'/'mai', scivolamento gerarchico tra organi collegiali o Stato/Regioni/Enti locali, alterazione di una singola cifra o percentuale). Non rivelare la risposta corretta finché l'utente non risponde; poi spiega perché la corretta è tale e quale trappola linguistica avevano i distrattori."
+    };
+
+    let history = [];
+    let isRecording = false;
+    let recognition = null;
+
+    const chatEl = document.getElementById('chat');
+    const userInput = document.getElementById('userInput');
+    const areaSelect = document.getElementById('areaSelect');
+    const modeSelect = document.getElementById('modeSelect');
+    const settingsModal = document.getElementById('settingsModal');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const modelInput = document.getElementById('modelInput');
+    const autoSpeakCheck = document.getElementById('autoSpeakCheck');
+
+    apiKeyInput.value = localStorage.getItem('ds_gemini_key') || '';
+    modelInput.value = localStorage.getItem('ds_gemini_model') || 'gemini-2.5-flash';
+    autoSpeakCheck.checked = localStorage.getItem('ds_auto_speak') === 'true';
+
+    document.getElementById('settingsBtn').onclick = () => settingsModal.classList.add('open');
+    document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.remove('open');
+    document.getElementById('saveSettingsBtn').onclick = () => {
+      localStorage.setItem('ds_gemini_key', apiKeyInput.value.trim());
+      localStorage.setItem('ds_gemini_model', modelInput.value.trim() || 'gemini-2.5-flash');
+      localStorage.setItem('ds_auto_speak', autoSpeakCheck.checked);
+      settingsModal.classList.remove('open');
+    };
+
+    userInput.addEventListener('input', () => {
+      userInput.style.height = 'auto';
+      userInput.style.height = Math.min(userInput.scrollHeight, 110) + 'px';
+    });
+
+    function formatText(text) {
+      let html = text
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*(.*?)\*/g, "<em>$1</em>");
+      const lines = html.split('\n');
+      let out = '';
+      let inList = false;
+      for (let line of lines) {
+        if (line.trim().startsWith('* ') || line.trim().startsWith('- ')) {
+          if (!inList) { out += '<ul>'; inList = true; }
+          out += `<li>${line.trim().substring(2)}</li>`;
+        } else {
+          if (inList) { out += '</ul>'; inList = false; }
+          if (line.trim() !== '') out += `<p>${line}</p>`;
+        }
+      }
+      if (inList) out += '</ul>';
+      return out;
+    }
+
+    function speakText(text, btn) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (btn && btn.classList.contains('speaking')) {
+        btn.classList.remove('speaking');
+        btn.textContent = '🔊 Ascolta';
+        return;
+      }
+      document.querySelectorAll('.mini-btn.speaking').forEach(b => {
+        b.classList.remove('speaking');
+        b.textContent = '🔊 Ascolta';
+      });
+      const clean = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/#/g, '');
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = areaSelect.value === 'EN' ? 'en-US' : 'it-IT';
+      u.rate = 1.02;
+      if (btn) {
+        btn.classList.add('speaking');
+        btn.textContent = '⏹ Stop';
+        u.onend = () => {
+          btn.classList.remove('speaking');
+          btn.textContent = '🔊 Ascolta';
+        };
+      }
+      window.speechSynthesis.speak(u);
+    }
+
+    function addMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      if (role === 'ai') {
+        div.innerHTML = formatText(text);
+        const tools = document.createElement('div');
+        tools.className = 'msg-tools';
+        const listenBtn = document.createElement('button');
+        listenBtn.className = 'mini-btn';
+        listenBtn.textContent = '🔊 Ascolta';
+        listenBtn.onclick = () => speakText(text, listenBtn);
+        tools.appendChild(listenBtn);
+        div.appendChild(tools);
+        if (autoSpeakCheck.checked) speakText(text, listenBtn);
+      } else {
+        div.textContent = text;
+      }
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    function getSystemInstruction() {
+      const area = AREAS[areaSelect.value];
+      const mode = MODES[modeSelect.value];
+      return `Sei un tutor esperto per la preparazione al Concorso Dirigenti Scolastici italiano, aggiornato alle riforme 2023-2026. Rispondi sempre in modo chiaro, rigoroso sul piano normativo e conciso (max 150-200 parole per turno, salvo spiegazioni richieste).
+ARGOMENTO ATTIVO: ${area}
+MODALITÀ ATTIVA: ${mode}
+${areaSelect.value === 'EN' ? 'Quando poni domande o testi in inglese, usa la lingua inglese ma fornisci feedback pedagogico chiaro.' : 'Rispondi in italiano.'}`;
+    }
+
+    async function callGemini(userText) {
+      const apiKey = localStorage.getItem('ds_gemini_key');
+      const model = localStorage.getItem('ds_gemini_model') || 'gemini-2.5-flash';
+      if (!apiKey) {
+        settingsModal.classList.add('open');
+        return;
+      }
+
+      history.push({ role: 'user', parts: [{ text: userText }] });
+      const typing = document.createElement('div');
+      typing.className = 'typing';
+      typing.textContent = 'Sto pensando...';
+      chatEl.appendChild(typing);
+      chatEl.scrollTop = chatEl.scrollHeight;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: getSystemInstruction() }] },
+            contents: history,
+            generationConfig: { temperature: 0.7 }
+          })
+        });
+        const data = await res.json();
+        typing.remove();
+        if (data.error) {
+          addMessage('ai', `Errore API: ${data.error.message}`);
+          history.pop();
+          return;
+        }
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Nessuna risposta ricevuta.';
+        history.push({ role: 'model', parts: [{ text: reply }] });
+        addMessage('ai', reply);
+      } catch (err) {
+        typing.remove();
+        history.pop();
+        addMessage('ai', `Errore di rete: ${err.message}`);
+      }
+    }
+
+    document.getElementById('sendBtn').onclick = () => {
+      const txt = userInput.value.trim();
+      if (!txt) return;
+      addMessage('user', txt);
+      userInput.value = '';
+      userInput.style.height = 'auto';
+      callGemini(txt);
+    };
+
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        document.getElementById('sendBtn').click();
+      }
+    });
+
+    document.getElementById('startBtn').onclick = () => {
+      window.speechSynthesis?.cancel();
+      history = [];
+      chatEl.innerHTML = '';
+      const areaLabel = areaSelect.options[areaSelect.selectedIndex].text;
+      const modeLabel = modeSelect.options[modeSelect.selectedIndex].text;
+      addMessage('user', `Iniziamo: ${areaLabel} (${modeLabel})`);
+      callGemini(`Iniziamo subito una sessione su ${areaLabel} in modalità ${modeLabel}. Fammi la prima domanda o caso.`);
+    };
+
+    document.getElementById('clearBtn').onclick = () => {
+      window.speechSynthesis?.cancel();
+      history = [];
+      chatEl.innerHTML = '';
+      addMessage('ai', 'Chat azzerata. Scegli un\'area e tocca **Avvia** quando sei pronto.');
+    };
+
+    const micBtn = document.getElementById('micBtn');
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.interimResults = false;
+      recognition.continuous = false;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        micBtn.classList.add('recording');
+      };
+      recognition.onend = () => {
+        isRecording = false;
+        micBtn.classList.remove('recording');
+      };
+      recognition.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        userInput.value = (userInput.value ? userInput.value + ' ' : '') + transcript;
+        userInput.style.height = 'auto';
+        userInput.style.height = Math.min(userInput.scrollHeight, 110) + 'px';
+      };
+      micBtn.onclick = () => {
+        if (isRecording) {
+          recognition.stop();
+        } else {
+          window.speechSynthesis?.cancel();
+          recognition.lang = areaSelect.value === 'EN' ? 'en-US' : 'it-IT';
+          recognition.start();
+        }
+      };
+    } else {
+      micBtn.style.opacity = '0.4';
+      micBtn.onclick = () => alert('Il riconoscimento vocale non è supportato da questo browser.');
+    }
+  </script>
+</body>
+</html>
